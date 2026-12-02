@@ -37,7 +37,7 @@ export default function QueuePage() {
                 .filter((j) => col.statuses.includes(j.status))
                 .sort((a, b) => (clientOf(a.clientId)?.priority === "urgent" ? -1 : 1) - (clientOf(b.clientId)?.priority === "urgent" ? -1 : 1));
               return (
-                <section key={col.key} className="flex flex-col rounded-2xl bg-ink-100/50 p-2.5">
+                <section key={col.key} className="flex flex-col rounded-2xl bg-cream p-2.5">
                   <header className="flex items-center gap-2 px-1.5 pb-3 pt-1">
                     <span className={cn("h-2 w-2 rounded-full", col.accent)} />
                     <h2 className="text-sm font-semibold text-ink-800">{t(col.title)}</h2>
@@ -60,7 +60,7 @@ export default function QueuePage() {
                             exit={{ opacity: 0, scale: 0.9 }}
                             transition={{ type: "spring", stiffness: 380, damping: 32 }}
                             className={cn(
-                              "rounded-xl bg-white p-3 shadow-sm ring-1 ring-ink-100",
+                              "rounded-xl bg-white p-3 ring-1 ring-ink-100",
                               c.priority === "urgent" && "ring-coral-500/30",
                               j.status === "review" && "ring-2 ring-sun-400",
                             )}

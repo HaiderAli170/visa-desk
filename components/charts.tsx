@@ -6,16 +6,16 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, Res
 
 /** Brand palette used by every chart, so they read as one system. */
 export const CHART = {
-  lagoon: "#789476",
-  lagoonLight: "#a4b8a0",
-  lagoonPale: "#dfe6da",
-  ink: "#272a24",
-  inkMid: "#787e70",
-  grid: "#e7e9e2",
-  axis: "#9a9f8f",
-  sun: "#c69567",
-  coral: "#cc7258",
-  emerald: "#6e9268",
+  lagoon: "#404045",
+  lagoonLight: "#a1a1a3",
+  lagoonPale: "#fbf6ef",
+  ink: "#1e1e24",
+  inkMid: "#6d6d71",
+  grid: "#e0e0e0",
+  axis: "#a1a1a3",
+  sun: "#7d7d80",
+  coral: "#7d7d80",
+  emerald: "#404045",
 };
 
 const EASE = "ease-out" as const;
@@ -30,7 +30,7 @@ function useMounted() {
 function TooltipBox({ active, payload, label, unit }: { active?: boolean; payload?: { value: number; name?: string; color?: string }[]; label?: string; unit?: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <motion.div initial={{ opacity: 0, y: 6, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="rounded-xl bg-ink-900 px-3 py-2 text-xs text-white shadow-xl">
+    <motion.div initial={{ opacity: 0, y: 6, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="rounded-xl bg-ink-900 px-3 py-2 text-xs text-white">
       {label && <p className="mb-0.5 text-[10px] text-ink-300">{label}</p>}
       {payload.map((p, i) => (
         <p key={i} className="font-semibold">
@@ -90,7 +90,7 @@ export function WeeklyBarChart({ data, highlight }: { data: { d: string; v: numb
           <defs>
             <linearGradient id="barHi" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={CHART.lagoonLight} />
-              <stop offset="100%" stopColor="#5d785c" />
+              <stop offset="100%" stopColor="#1e1e24" />
             </linearGradient>
           </defs>
           <XAxis dataKey="d" tickLine={false} axisLine={false} tick={{ fill: CHART.axis, fontSize: 10 }} />
@@ -168,7 +168,7 @@ export function SlotsAreaChart({ data, label }: { data: { d: string; v: number }
           <CartesianGrid stroke={CHART.grid} strokeDasharray="4 6" vertical={false} />
           <XAxis dataKey="d" tickLine={false} axisLine={false} tick={{ fill: CHART.axis, fontSize: 10 }} interval={4} />
           <YAxis tickLine={false} axisLine={false} tick={{ fill: CHART.axis, fontSize: 10 }} allowDecimals={false} />
-          <Tooltip content={<TooltipBox unit={label} />} cursor={{ fill: "rgb(120 148 118 / 0.06)", radius: 6 }} />
+          <Tooltip content={<TooltipBox unit={label} />} cursor={{ fill: "rgb(30 30 36 / 0.06)", radius: 6 }} />
           <Bar dataKey="v" fill="url(#slotBar)" radius={[6, 6, 2, 2]} animationDuration={900} animationEasing={EASE} />
         </BarChart>
       </ResponsiveContainer>

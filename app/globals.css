@@ -3,48 +3,51 @@
 @theme {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
-  /* Palette: "Ethereal Ivory" (sage #DCDFD8, ivory #FAF6F0, sand #E8D5C2) mixed with deeper tones for contrast. */
-  --color-ink-950: #1c1e1a;
-  --color-ink-900: #272a24;
-  --color-ink-800: #363a32;
-  --color-ink-700: #484d43;
-  --color-ink-600: #5e6457;
-  --color-ink-500: #787e70;
-  --color-ink-400: #9a9f8f;
-  --color-ink-300: #bcc0b2;
-  --color-ink-200: #d6d9d1;
-  --color-ink-100: #e7e9e2;
-  --color-ink-50: #f6f2ea;
+  /* Palette: three colours only. Dark #1e1e24 (buttons, sidebar, text), cream #fbf6ef (soft fills), pure white (surfaces).
+     Greys below are tints of the dark colour, used for secondary text and borders. */
+  --color-ink-950: #1e1e24;
+  --color-ink-900: #1e1e24;
+  --color-ink-800: #1e1e24;
+  --color-ink-700: #404045;
+  --color-ink-600: #505054;
+  --color-ink-500: #6d6d71;
+  --color-ink-400: #a1a1a3;
+  --color-ink-300: #c5c5c6;
+  --color-ink-200: #fbf6ef;
+  --color-ink-100: #fbf6ef;
+  --color-ink-50: #fbf6ef;
 
-  --color-sage-200: #dcdfd8;
-  --color-ivory: #faf6f0;
-  --color-sand-200: #e8d5c2;
+  --color-navy: #1e1e24;
+  --color-cream: #fbf6ef;
+  --color-sage-200: #fbf6ef;
+  --color-ivory: #ffffff;
+  --color-sand-200: #fbf6ef;
 
-  --color-lagoon-700: #4a6149;
-  --color-lagoon-600: #5d785c;
-  --color-lagoon-500: #789476;
-  --color-lagoon-400: #a4b8a0;
-  --color-lagoon-100: #dfe6da;
-  --color-lagoon-50: #eef2ea;
+  --color-lagoon-700: #1e1e24;
+  --color-lagoon-600: #1e1e24;
+  --color-lagoon-500: #1e1e24;
+  --color-lagoon-400: #1e1e24;
+  --color-lagoon-100: #fbf6ef;
+  --color-lagoon-50: #fbf6ef;
 
-  --color-sun-600: #a5734a;
-  --color-sun-500: #c69567;
-  --color-sun-400: #e3c7a8;
-  --color-sun-100: #f4e9dc;
+  --color-sun-600: #1e1e24;
+  --color-sun-500: #1e1e24;
+  --color-sun-400: #1e1e24;
+  --color-sun-100: #fbf6ef;
 
-  --color-coral-600: #b4573f;
-  --color-coral-500: #cc7258;
-  --color-coral-100: #f5e1d9;
+  --color-coral-600: #1e1e24;
+  --color-coral-500: #1e1e24;
+  --color-coral-100: #fbf6ef;
 
-  --color-emerald-50: #edf2ea;
-  --color-emerald-100: #dbe5d6;
-  --color-emerald-400: #8fae8a;
-  --color-emerald-500: #6e9268;
-  --color-emerald-700: #44613f;
+  --color-emerald-700: #1e1e24;
+  --color-emerald-500: #1e1e24;
+  --color-emerald-400: #1e1e24;
+  --color-emerald-100: #fbf6ef;
+  --color-emerald-50: #fbf6ef;
 
-  --color-orange-50: #f7ece2;
-  --color-orange-500: #c4875a;
-  --color-orange-600: #a06a42;
+  --color-orange-600: #1e1e24;
+  --color-orange-500: #1e1e24;
+  --color-orange-50: #fbf6ef;
 
   --animate-pulse-ring: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
   @keyframes pulse-ring {
@@ -64,16 +67,15 @@ body {
 
 .grid-bg {
   background-image:
-    linear-gradient(to right, rgb(39 42 36 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(39 42 36 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(30 30 36 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(30 30 36 / 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .card {
-  background: #fffdf9;
+  background: #ffffff;
   border: 1px solid var(--color-ink-100);
   border-radius: 1.25rem;
-  box-shadow: 0 1px 2px rgb(39 42 36 / 0.04), 0 8px 24px -12px rgb(39 42 36 / 0.10);
 }
 
 .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -92,13 +94,12 @@ body {
 }
 @keyframes icon-draw { to { stroke-dashoffset: 0; } }
 
-/* Smooth colour/shadow transitions on every card. */
+/* Smooth border transitions on every card. */
 .card {
-  transition: box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .card:hover {
-  border-color: var(--color-lagoon-100);
-  box-shadow: 0 1px 2px rgb(39 42 36 / 0.04), 0 22px 44px -20px rgb(39 42 36 / 0.22);
+  border-color: var(--color-ink-300);
 }
 
 /* Animated gradient sheen for highlight surfaces. */
@@ -120,10 +121,7 @@ body {
     linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
-.grain::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+.grain::before { content: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 38s linear infinite; }
 .marquee:hover { animation-play-state: paused; }

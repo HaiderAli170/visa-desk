@@ -37,13 +37,8 @@ function Kpi({
 }) {
   return (
     <motion.div variants={item} whileHover="hover" className="card group relative overflow-hidden p-5">
-      <motion.div
-        className={cn("absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-20 blur-2xl transition-opacity duration-500 group-hover:opacity-40", tone)}
-        variants={{ hover: { scale: 1.3 } }}
-        transition={{ type: "spring", stiffness: 120, damping: 14 }}
-      />
       <div className="relative flex items-start justify-between">
-        <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-lg", tone)}>
+        <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-xl text-white ", tone)}>
           <AnimIcon icon={icon} hover={motionKind} className="h-5 w-5" strokeWidth={2} />
         </span>
         <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">{delta}</span>
@@ -60,12 +55,12 @@ function Kpi({
 }
 
 const STATUS_COLORS: Record<JobStatus, string> = {
-  queued: "#bcc0b2",
+  queued: "#c5c5c6",
   watching: CHART.lagoon,
   slot_found: CHART.sun,
-  review: "#e3c7a8",
+  review: "#a1a1a3",
   booking: CHART.ink,
-  retrying: "#c4875a",
+  retrying: "#7d7d80",
   booked: CHART.emerald,
   failed: CHART.coral,
 };
@@ -123,7 +118,7 @@ export default function Overview() {
             <div className="p-4">
               <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink-900">
                 <AnimIcon icon={Clock4} loop="ring" hover="ring" className="h-4 w-4 text-sun-600" /> {t("ov.reviewTitle")} ·{" "}
-                <motion.span key={review.length} initial={{ scale: 1.6, color: "#a5734a" }} animate={{ scale: 1, color: "#272a24" }}>
+                <motion.span key={review.length} initial={{ scale: 1.6, color: "#1e1e24" }} animate={{ scale: 1, color: "#1e1e24" }}>
                   {review.length}
                 </motion.span>
               </p>
@@ -139,7 +134,7 @@ export default function Overview() {
                         initial={{ opacity: 0, scale: 0.95, y: 8 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, x: 60, transition: { duration: 0.3 } }}
-                        className="relative z-10 flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm"
+                        className="relative z-10 flex items-center gap-3 rounded-xl bg-white p-3"
                       >
                         <Avatar name={c.name} />
                         <div className="min-w-0 flex-1">
@@ -170,7 +165,7 @@ export default function Overview() {
               <div>
                 <h2 className="font-semibold">{t("ov.activity")}</h2>
                 <p className="text-xs text-ink-400">
-                  <motion.span key={state.checks} initial={{ color: "#789476" }} animate={{ color: "#9a9f8f" }} transition={{ duration: 1.2 }}>
+                  <motion.span key={state.checks} initial={{ color: "#404045" }} animate={{ color: "#a1a1a3" }} transition={{ duration: 1.2 }}>
                     {state.checks.toLocaleString()}
                   </motion.span>{" "}
                   {lang === "fr" ? "vérifications aujourd'hui" : "checks today"}
@@ -238,7 +233,7 @@ export default function Overview() {
                   <motion.li
                     key={f.id}
                     layout
-                    initial={{ opacity: 0, y: -16, backgroundColor: "rgb(223 230 218)" }}
+                    initial={{ opacity: 0, y: -16, backgroundColor: "rgb(251 246 239)" }}
                     animate={{ opacity: 1, y: 0, backgroundColor: "rgb(255 255 255 / 0)" }}
                     transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                     className="flex items-center gap-3 rounded-xl px-2 py-2.5"

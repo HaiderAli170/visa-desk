@@ -46,13 +46,13 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                     className={cn("relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors", active ? "text-white" : "text-ink-300 hover:bg-white/5 hover:text-white")}
                   >
                     {active && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl bg-white/10 ring-1 ring-white/10" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
-                    {active && <motion.span layoutId="nav-bar" className="absolute -left-4 top-2 bottom-2 w-1 rounded-r-full bg-lagoon-400" />}
+                    {active && <motion.span layoutId="nav-bar" className="absolute -left-4 top-2 bottom-2 w-1 rounded-r-full bg-cream" />}
                     <span className="relative inline-flex">
                       <AnimIcon icon={Icon} hover={n.anim} className="h-[18px] w-[18px]" />
                     </span>
                     <span className="relative">{t(n.key)}</span>
                     {n.key === "nav.queue" && review > 0 && (
-                      <span className="relative ml-auto rounded-full bg-sun-500 px-1.5 py-0.5 text-[10px] font-semibold text-ink-900">{review}</span>
+                      <span className="relative ml-auto rounded-full bg-cream px-1.5 py-0.5 text-[10px] font-semibold text-navy">{review}</span>
                     )}
                   </Link>
                 </motion.li>
@@ -69,7 +69,7 @@ function SideFooter() {
   const { t } = useI18n();
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-      <div className="flex items-center gap-2 text-sun-400">
+      <div className="flex items-center gap-2 text-cream">
         <AnimIcon icon={FlaskConical} loop="float" hover="wiggle" className="h-4 w-4" />
         <span className="text-xs font-semibold">{t("common.sim")}</span>
       </div>
@@ -101,7 +101,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <AnimatePresence>
         {open && (
           <>
-            <motion.div className="fixed inset-0 z-40 bg-ink-950/50 backdrop-blur-sm lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
+            <motion.div className="fixed inset-0 z-40 bg-ink-950/50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
             <motion.aside
               className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col justify-between bg-ink-900 px-4 py-6 lg:hidden"
               initial={{ x: "-100%" }}
@@ -125,7 +125,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </AnimatePresence>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 border-b border-ink-100 bg-white/80 backdrop-blur-xl">
+        <header className="sticky top-0 z-20 border-b border-ink-100 bg-white">
           <div className="flex h-16 items-center gap-3 px-4 md:px-8">
             <button onClick={() => setOpen(true)} className="rounded-lg p-2 text-ink-600 hover:bg-ink-100 lg:hidden" aria-label="Open menu">
               <Menu className="h-5 w-5" />
@@ -153,7 +153,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <div className="flex rounded-full bg-ink-100 p-0.5 text-xs font-semibold">
                 {(["fr", "en"] as const).map((l) => (
                   <button key={l} onClick={() => setLang(l)} className={cn("relative rounded-full px-2.5 py-1 uppercase transition-colors", lang === l ? "text-ink-900" : "text-ink-400")}>
-                    {lang === l && <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-full bg-white shadow-sm" />}
+                    {lang === l && <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-full bg-white" />}
                     <span className="relative">{l}</span>
                   </button>
                 ))}

@@ -24,9 +24,9 @@ function Drawer({ open, onClose, children, title, sub }: { open: boolean; onClos
     <AnimatePresence>
       {open && (
         <>
-          <motion.div className="fixed inset-0 z-40 bg-ink-950/40 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div className="fixed inset-0 z-40 bg-ink-950/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.aside
-            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white shadow-2xl"
+            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -219,7 +219,7 @@ function ClientDetail({ c }: { c: Client }) {
           </div>
         ))}
       </dl>
-      {c.notes && <p className="mt-4 rounded-xl bg-sun-100/60 p-3 text-sm text-ink-700">📝 {c.notes}</p>}
+      {c.notes && <p className="mt-4 rounded-xl bg-cream p-3 text-sm text-ink-700">📝 {c.notes}</p>}
       {logs.length > 0 && (
         <div className="mt-6">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">{t("jb.logs")}</p>
@@ -284,7 +284,7 @@ export default function ClientsPage() {
             <Filter className="mx-2 h-4 w-4 text-ink-400" />
             {filters.map((f) => (
               <button key={f.k} onClick={() => setFilter(f.k)} className={cn("relative rounded-lg px-3 py-1.5 text-xs font-medium", filter === f.k ? "text-ink-900" : "text-ink-500")}>
-                {filter === f.k && <motion.span layoutId="cl-filter" className="absolute inset-0 rounded-lg bg-white shadow-sm" />}
+                {filter === f.k && <motion.span layoutId="cl-filter" className="absolute inset-0 rounded-lg bg-white" />}
                 <span className="relative">{f.l}</span>
               </button>
             ))}
@@ -316,7 +316,7 @@ export default function ClientsPage() {
                       animate={{ opacity: 1, y: 0, transition: { delay: Math.min(i, 12) * 0.025 } }}
                       exit={{ opacity: 0 }}
                       onClick={() => setSelected(c)}
-                      className="cursor-pointer border-t border-ink-100 transition-colors hover:bg-lagoon-50/40"
+                      className="cursor-pointer border-t border-ink-100 transition-colors hover:bg-cream"
                     >
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">

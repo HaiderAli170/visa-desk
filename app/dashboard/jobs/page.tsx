@@ -10,10 +10,10 @@ import { useI18n } from "@/lib/i18n";
 import { useNow, useSim } from "@/lib/sim";
 
 const LEVEL = {
-  info: { icon: Info, cls: "text-lagoon-400" },
-  success: { icon: CheckCircle2, cls: "text-emerald-400" },
-  warn: { icon: AlertTriangle, cls: "text-sun-400" },
-  error: { icon: XCircle, cls: "text-coral-500" },
+  info: { icon: Info, cls: "text-cream" },
+  success: { icon: CheckCircle2, cls: "text-cream" },
+  warn: { icon: AlertTriangle, cls: "text-cream" },
+  error: { icon: XCircle, cls: "text-cream" },
 } as const;
 
 export default function JobsPage() {
@@ -38,7 +38,7 @@ export default function JobsPage() {
           <div className="scrollbar-thin overflow-x-auto">
             <table className="w-full min-w-[760px] text-sm">
               <thead>
-                <tr className="bg-ink-50/60 text-left text-[11px] uppercase tracking-wider text-ink-400">
+                <tr className="bg-cream text-left text-[11px] uppercase tracking-wider text-ink-400">
                   <th className="px-5 py-3 font-medium">{t("jb.job")}</th>
                   <th className="px-3 py-3 font-medium">{t("cl.status")}</th>
                   <th className="px-3 py-3 font-medium">{t("jb.attempts")}</th>
@@ -90,11 +90,11 @@ export default function JobsPage() {
           </div>
         </section>
 
-        <section className="flex flex-col overflow-hidden rounded-[1.25rem] bg-ink-950 text-ink-200 shadow-xl">
+        <section className="flex flex-col overflow-hidden rounded-[1.25rem] bg-ink-950 text-ink-200">
           <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-4">
-            <AnimIcon icon={Terminal} loop="pop" className="h-4 w-4 text-lagoon-400" />
+            <AnimIcon icon={Terminal} loop="pop" className="h-4 w-4 text-cream" />
             <h2 className="font-semibold text-white">{t("jb.logs")}</h2>
-            <span className="rounded-full bg-sun-500/15 px-2 py-0.5 text-[10px] font-medium text-sun-400">{t("common.sim")}</span>
+            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-cream">{t("common.sim")}</span>
             <div className="ml-auto flex gap-1 text-[11px]">
               {(["all", "success", "warn", "error"] as const).map((l) => (
                 <button key={l} onClick={() => setLevel(l)} className={cn("rounded-md px-2 py-1 capitalize", level === l ? "bg-white/10 text-white" : "text-ink-400 hover:text-white")}>
@@ -112,8 +112,8 @@ export default function JobsPage() {
                   <motion.li
                     key={l.id}
                     layout
-                    initial={{ opacity: 0, x: -12, backgroundColor: "rgb(164 184 160 / 0.12)" }}
-                    animate={{ opacity: 1, x: 0, backgroundColor: "rgb(164 184 160 / 0)" }}
+                    initial={{ opacity: 0, x: -12, backgroundColor: "rgb(30 30 36 / 0.12)" }}
+                    animate={{ opacity: 1, x: 0, backgroundColor: "rgb(30 30 36 / 0)" }}
                     transition={{ duration: 0.7 }}
                     className="flex gap-3 rounded-lg px-2 py-1.5"
                   >
@@ -121,8 +121,8 @@ export default function JobsPage() {
                     <span className="mt-0.5 shrink-0"><AnimIcon icon={Icon} hover="pop" className={cn("h-3.5 w-3.5", L.cls)} /></span>
                     <span className="min-w-0 flex-1 leading-relaxed">
                       {l.jobId && <span className="mr-1.5 text-ink-400">[{l.jobId}]</span>}
-                      {l.center && <span className="mr-1.5 text-lagoon-400/80">{l.center}</span>}
-                      <span className={l.level === "error" ? "text-coral-500" : l.level === "success" ? "text-emerald-300" : "text-ink-100"}>{l.message[lang]}</span>
+                      {l.center && <span className="mr-1.5 text-cream/80">{l.center}</span>}
+                      <span className={"text-cream"}>{l.message[lang]}</span>
                     </span>
                   </motion.li>
                 );

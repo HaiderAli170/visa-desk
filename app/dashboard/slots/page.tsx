@@ -171,7 +171,7 @@ export default function SlotsPage() {
                           closed && "cursor-not-allowed bg-[repeating-linear-gradient(135deg,var(--color-ink-50),var(--color-ink-50)_4px,white_4px,white_8px)] text-ink-300",
                           !closed && d.slots === 0 && "bg-ink-50 text-ink-500 ring-1 ring-ink-100",
                           !closed && d.slots > 0 && d.slots < 3 && "bg-lagoon-100 text-lagoon-700",
-                          !closed && d.slots >= 3 && "bg-lagoon-500 text-white shadow-[0_6px_16px_-6px_rgb(120_148_118/0.8)]",
+                          !closed && d.slots >= 3 && "bg-lagoon-500 text-white ",
                           sel && "ring-2 ring-ink-900 ring-offset-2",
                         )}
                       >

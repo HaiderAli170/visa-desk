@@ -104,10 +104,10 @@ export function FlowLines({ className }: { className?: string }) {
     <svg ref={ref} viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" className={clsx("pointer-events-none", className)} aria-hidden>
       <defs>
         <linearGradient id="flow" x1="0" x2="1">
-          <stop offset="0" stopColor="#dcdfd8" stopOpacity="0" />
-          <stop offset="0.35" stopColor="#a4b8a0" />
-          <stop offset="0.7" stopColor="#e3c7a8" />
-          <stop offset="1" stopColor="#e8d5c2" stopOpacity="0" />
+          <stop offset="0" stopColor="#fbf6ef" stopOpacity="0" />
+          <stop offset="0.35" stopColor="#a1a1a3" />
+          <stop offset="0.7" stopColor="#a1a1a3" />
+          <stop offset="1" stopColor="#fbf6ef" stopOpacity="0" />
         </linearGradient>
       </defs>
       <g className="flow-group">
@@ -195,7 +195,7 @@ export function DrawnUnderline({ className, delay = 1 }: { className?: string; d
       <motion.path
         d="M3 14 C 60 4, 140 4, 200 10 S 280 16, 297 6"
         fill="none"
-        stroke="#c69567"
+        stroke="#7d7d80"
         strokeWidth="4"
         strokeLinecap="round"
         initial={{ pathLength: 0, opacity: 0 }}

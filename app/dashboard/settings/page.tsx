@@ -37,7 +37,7 @@ export default function SettingsPage() {
               <div className="flex rounded-xl bg-ink-50 p-1">
                 {[30, 45, 60, 120].map((v) => (
                   <button key={v} onClick={() => updateSettings({ intervalSec: v })} className={cn("relative rounded-lg px-3 py-1.5 text-xs font-medium", s.intervalSec === v ? "text-ink-900" : "text-ink-500")}>
-                    {s.intervalSec === v && <motion.span layoutId="interval" className="absolute inset-0 rounded-lg bg-white shadow-sm" />}
+                    {s.intervalSec === v && <motion.span layoutId="interval" className="absolute inset-0 rounded-lg bg-white" />}
                     <span className="relative">{v}s</span>
                   </button>
                 ))}
@@ -74,8 +74,8 @@ export default function SettingsPage() {
           </div>
           <ul className="mt-4 grid gap-3">
             {OPERATOR_ACCOUNTS.map((a) => (
-              <motion.li key={a.id} whileHover="hover" className="flex items-center gap-3 rounded-xl border border-ink-100 p-3 transition-colors duration-300 hover:border-lagoon-100 hover:bg-lagoon-50/40">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-900 text-lagoon-400">
+              <motion.li key={a.id} whileHover="hover" className="flex items-center gap-3 rounded-xl border border-ink-100 p-3 transition-colors duration-300 hover:border-lagoon-100 hover:bg-cream">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-900 text-cream">
                   <AnimIcon icon={KeyRound} hover="wiggle" className="h-4 w-4" />
                 </span>
                 <div className="min-w-0 flex-1">

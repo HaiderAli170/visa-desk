@@ -6,16 +6,16 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, Res
 
 /** Brand palette used by every chart, so they read as one system. */
 export const CHART = {
-  lagoon: "#404045",
-  lagoonLight: "#a1a1a3",
-  lagoonPale: "#fbf6ef",
+  lagoon: "#1e1e24",
+  lagoonLight: "#1e1e24",
+  lagoonPale: "#ffffff",
   ink: "#1e1e24",
-  inkMid: "#6d6d71",
-  grid: "#e0e0e0",
-  axis: "#a1a1a3",
-  sun: "#7d7d80",
-  coral: "#7d7d80",
-  emerald: "#404045",
+  inkMid: "#1e1e24",
+  grid: "#ffffff",
+  axis: "#1e1e24",
+  sun: "#1e1e24",
+  coral: "#1e1e24",
+  emerald: "#1e1e24",
 };
 
 const EASE = "ease-out" as const;
@@ -71,7 +71,7 @@ export function ChecksAreaChart({ data, unit }: { data: { h: string; v: number }
             fill="url(#checksFill)"
             animationDuration={1400}
             animationEasing={EASE}
-            activeDot={{ r: 5, fill: "white", stroke: CHART.lagoon, strokeWidth: 2.5 }}
+            activeDot={{ r: 5, fill: "#ffffff", stroke: CHART.lagoon, strokeWidth: 2.5 }}
           />
         </AreaChart>
       </ResponsiveContainer>
@@ -168,7 +168,7 @@ export function SlotsAreaChart({ data, label }: { data: { d: string; v: number }
           <CartesianGrid stroke={CHART.grid} strokeDasharray="4 6" vertical={false} />
           <XAxis dataKey="d" tickLine={false} axisLine={false} tick={{ fill: CHART.axis, fontSize: 10 }} interval={4} />
           <YAxis tickLine={false} axisLine={false} tick={{ fill: CHART.axis, fontSize: 10 }} allowDecimals={false} />
-          <Tooltip content={<TooltipBox unit={label} />} cursor={{ fill: "rgb(30 30 36 / 0.06)", radius: 6 }} />
+          <Tooltip content={<TooltipBox unit={label} />} cursor={{ fill: "rgb(30 30 36 / 0)", radius: 6 }} />
           <Bar dataKey="v" fill="url(#slotBar)" radius={[6, 6, 2, 2]} animationDuration={900} animationEasing={EASE} />
         </BarChart>
       </ResponsiveContainer>

@@ -24,7 +24,7 @@ export default function QueuePage() {
   return (
     <div>
       <PageHeader title={t("q.title")} sub={t("q.sub")}>
-        <span className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs text-ink-500 ring-1 ring-ink-100">
+        <span className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs text-ink-500 ring-1 ring-navy">
           <Users className="h-4 w-4" /> {state.jobs.length} jobs · 🇳🇱
         </span>
       </PageHeader>
@@ -60,8 +60,8 @@ export default function QueuePage() {
                             exit={{ opacity: 0, scale: 0.9 }}
                             transition={{ type: "spring", stiffness: 380, damping: 32 }}
                             className={cn(
-                              "rounded-xl bg-white p-3 ring-1 ring-ink-100",
-                              c.priority === "urgent" && "ring-coral-500/30",
+                              "rounded-xl bg-white p-3 ring-1 ring-navy",
+                              c.priority === "urgent" && "ring-navy",
                               j.status === "review" && "ring-2 ring-sun-400",
                             )}
                           >

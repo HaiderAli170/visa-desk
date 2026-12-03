@@ -32,7 +32,7 @@ export default function SettingsPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card p-6 lg:col-span-2">
           <h2 className="font-semibold">{t("se.monitor")}</h2>
-          <div className="mt-2 divide-y divide-ink-100">
+          <div className="mt-2 divide-y divide-navy">
             <Row title={t("se.interval")} sub={lang === "fr" ? "Un rythme raisonnable évite les blocages de compte." : "A sensible pace avoids account lockouts."}>
               <div className="flex rounded-xl bg-ink-50 p-1">
                 {[30, 45, 60, 120].map((v) => (
@@ -74,7 +74,7 @@ export default function SettingsPage() {
           </div>
           <ul className="mt-4 grid gap-3">
             {OPERATOR_ACCOUNTS.map((a) => (
-              <motion.li key={a.id} whileHover="hover" className="flex items-center gap-3 rounded-xl border border-ink-100 p-3 transition-colors duration-300 hover:border-lagoon-100 hover:bg-cream">
+              <motion.li key={a.id} whileHover="hover" className="flex items-center gap-3 rounded-xl border border-navy p-3 transition-colors duration-300 hover:border-navy hover:bg-cream">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-900 text-cream">
                   <AnimIcon icon={KeyRound} hover="wiggle" className="h-4 w-4" />
                 </span>
@@ -102,11 +102,11 @@ export default function SettingsPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 border-t border-ink-100 pt-4">
+          <div className="mt-6 border-t border-navy pt-4">
             <p className="mb-2 text-sm font-medium">{t("se.lang")}</p>
             <div className="flex gap-2">
               {(["fr", "en"] as const).map((l) => (
-                <button key={l} onClick={() => setLang(l)} className={cn("flex-1 rounded-xl border px-3 py-2 text-sm", lang === l ? "border-lagoon-400 bg-lagoon-50 text-lagoon-700" : "border-ink-200 text-ink-500")}>
+                <button key={l} onClick={() => setLang(l)} className={cn("flex-1 rounded-xl border px-3 py-2 text-sm", lang === l ? "border-lagoon-400 bg-lagoon-50 text-lagoon-700" : "border-navy text-ink-500")}>
                   {l === "fr" ? "Français" : "English"}
                 </button>
               ))}
@@ -118,7 +118,7 @@ export default function SettingsPage() {
           <h2 className="font-semibold">{t("se.countries")}</h2>
           <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {COUNTRIES.map((c) => (
-              <div key={c.code} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2.5", c.status === "active" ? "border-lagoon-400 bg-lagoon-50" : "border-ink-100", c.status === "waitlist" && "opacity-50")}>
+              <div key={c.code} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2.5", c.status === "active" ? "border-lagoon-400 bg-lagoon-50" : "border-navy", c.status === "waitlist" && "opacity-50")}>
                 <span className="text-lg">{c.flag}</span>
                 <span className="flex-1 text-sm">{c.name[lang]}</span>
                 <span className={cn("text-[10px] font-medium", c.status === "active" ? "text-lagoon-700" : "text-ink-400")}>

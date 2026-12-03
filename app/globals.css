@@ -3,51 +3,51 @@
 @theme {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
-  /* Palette: three colours only. Dark #1e1e24 (buttons, sidebar, text), cream #fbf6ef (soft fills), pure white (surfaces).
-     Greys below are tints of the dark colour, used for secondary text and borders. */
+  /* Palette: three colours only. Navy #1e1e24 (sidebar, buttons, text, borders), white #ffffff (cards, bars, inputs) and soft #f6f6f6 (page background, fills, hovers). */
   --color-ink-950: #1e1e24;
   --color-ink-900: #1e1e24;
   --color-ink-800: #1e1e24;
-  --color-ink-700: #404045;
-  --color-ink-600: #505054;
-  --color-ink-500: #6d6d71;
-  --color-ink-400: #a1a1a3;
-  --color-ink-300: #c5c5c6;
-  --color-ink-200: #fbf6ef;
-  --color-ink-100: #fbf6ef;
-  --color-ink-50: #fbf6ef;
-
-  --color-navy: #1e1e24;
-  --color-cream: #fbf6ef;
-  --color-sage-200: #fbf6ef;
-  --color-ivory: #ffffff;
-  --color-sand-200: #fbf6ef;
+  --color-ink-700: #1e1e24;
+  --color-ink-600: #1e1e24;
+  --color-ink-500: #1e1e24;
+  --color-ink-400: #1e1e24;
+  --color-ink-300: #1e1e24;
+  --color-ink-200: #f6f6f6;
+  --color-ink-100: #f6f6f6;
+  --color-ink-50: #f6f6f6;
 
   --color-lagoon-700: #1e1e24;
   --color-lagoon-600: #1e1e24;
   --color-lagoon-500: #1e1e24;
   --color-lagoon-400: #1e1e24;
-  --color-lagoon-100: #fbf6ef;
-  --color-lagoon-50: #fbf6ef;
+  --color-lagoon-100: #f6f6f6;
+  --color-lagoon-50: #f6f6f6;
 
   --color-sun-600: #1e1e24;
   --color-sun-500: #1e1e24;
   --color-sun-400: #1e1e24;
-  --color-sun-100: #fbf6ef;
+  --color-sun-100: #f6f6f6;
 
   --color-coral-600: #1e1e24;
   --color-coral-500: #1e1e24;
-  --color-coral-100: #fbf6ef;
+  --color-coral-100: #f6f6f6;
 
   --color-emerald-700: #1e1e24;
   --color-emerald-500: #1e1e24;
   --color-emerald-400: #1e1e24;
-  --color-emerald-100: #fbf6ef;
-  --color-emerald-50: #fbf6ef;
+  --color-emerald-100: #f6f6f6;
+  --color-emerald-50: #f6f6f6;
 
   --color-orange-600: #1e1e24;
   --color-orange-500: #1e1e24;
-  --color-orange-50: #fbf6ef;
+  --color-orange-50: #f6f6f6;
+
+  --color-white: #ffffff;
+  --color-navy: #1e1e24;
+  --color-cream: #f6f6f6;
+  --color-ivory: #f6f6f6;
+  --color-sage-200: #f6f6f6;
+  --color-sand-200: #f6f6f6;
 
   --animate-pulse-ring: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
   @keyframes pulse-ring {
@@ -56,30 +56,25 @@
   }
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
-  background: var(--color-ivory);
+  background: #f6f6f6;
   color: var(--color-ink-900);
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: var(--color-lagoon-100); color: var(--color-ink-900); }
+::selection { background: var(--color-navy); color: #ffffff; }
 
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgb(30 30 36 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(30 30 36 / 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
+.grid-bg { background-image: none; }
 
 .card {
   background: #ffffff;
-  border: 1px solid var(--color-ink-100);
+  border: 1px solid var(--color-navy);
   border-radius: 1.25rem;
 }
 
 .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
-.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-ink-200); border-radius: 999px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-navy); border-radius: 999px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -99,7 +94,7 @@ body {
   transition: border-color 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .card:hover {
-  border-color: var(--color-ink-300);
+  border-color: var(--color-navy);
 }
 
 /* Animated gradient sheen for highlight surfaces. */
@@ -115,13 +110,41 @@ body {
 
 .recharts-surface:focus, .recharts-wrapper:focus, .recharts-sector:focus { outline: none; }
 
-.grid-bg-dark {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
+.grid-bg-dark { background-image: none; }
 .grain::before { content: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 38s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
+
+/* Inside navy sections every ink/accent tint resolves to white, so text and marks stay readable. */
+.on-dark {
+  --color-ink-700: #ffffff;
+  --color-ink-600: #ffffff;
+  --color-ink-500: #ffffff;
+  --color-ink-400: #ffffff;
+  --color-ink-300: #ffffff;
+  --color-ink-200: #ffffff;
+  --color-ink-100: #ffffff;
+  --color-ink-50: #ffffff;
+  --color-lagoon-700: #ffffff;
+  --color-lagoon-600: #ffffff;
+  --color-lagoon-500: #ffffff;
+  --color-lagoon-400: #ffffff;
+  --color-lagoon-100: #ffffff;
+  --color-lagoon-50: #ffffff;
+  --color-sun-600: #ffffff;
+  --color-sun-500: #ffffff;
+  --color-sun-400: #ffffff;
+  --color-sun-100: #ffffff;
+  --color-coral-600: #ffffff;
+  --color-coral-500: #ffffff;
+  --color-coral-100: #ffffff;
+  --color-emerald-700: #ffffff;
+  --color-emerald-500: #ffffff;
+  --color-emerald-400: #ffffff;
+  --color-emerald-100: #ffffff;
+  --color-emerald-50: #ffffff;
+  --color-orange-600: #ffffff;
+  --color-orange-500: #ffffff;
+  --color-orange-50: #ffffff;
+}

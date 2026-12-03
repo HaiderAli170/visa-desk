@@ -9,21 +9,21 @@ import { useI18n } from "@/lib/i18n";
 export const cn = clsx;
 
 const STATUS_STYLE: Record<JobStatus, string> = {
-  queued: "bg-ink-100 text-ink-600",
-  watching: "bg-lagoon-50 text-lagoon-700 ring-1 ring-lagoon-100",
-  slot_found: "bg-sun-100 text-sun-600",
-  booking: "bg-ink-800 text-white",
-  review: "bg-sun-100 text-sun-600 ring-1 ring-sun-400/40",
-  booked: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100",
-  retrying: "bg-orange-50 text-orange-600",
-  failed: "bg-coral-100 text-coral-600",
+  queued: "bg-white text-navy ring-1 ring-navy",
+  watching: "bg-white text-navy ring-1 ring-navy",
+  slot_found: "bg-white text-navy ring-1 ring-navy",
+  booking: "bg-navy text-white",
+  review: "bg-white text-navy ring-1 ring-navy",
+  booked: "bg-white text-navy ring-1 ring-navy",
+  retrying: "bg-white text-navy ring-1 ring-navy",
+  failed: "bg-white text-navy ring-1 ring-navy",
 };
 
 const DOT: Record<JobStatus, string> = {
   queued: "bg-ink-400",
   watching: "bg-lagoon-500",
   slot_found: "bg-sun-500",
-  booking: "bg-lagoon-400",
+  booking: "bg-white",
   review: "bg-sun-500",
   booked: "bg-emerald-500",
   retrying: "bg-orange-500",
@@ -166,7 +166,7 @@ export function Button({ variant = "primary", className, ...props }: React.Butto
         "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all active:scale-[0.97] disabled:opacity-50",
         variant === "primary" && "bg-lagoon-500 text-white hover:bg-lagoon-600",
         variant === "dark" && "bg-ink-900 text-white hover:bg-ink-800",
-        variant === "outline" && "border border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50",
+        variant === "outline" && "border border-navy bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50",
         variant === "ghost" && "text-ink-600 hover:bg-ink-100",
         className,
       )}

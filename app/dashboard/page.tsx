@@ -55,12 +55,12 @@ function Kpi({
 }
 
 const STATUS_COLORS: Record<JobStatus, string> = {
-  queued: "#c5c5c6",
+  queued: "#ffffff",
   watching: CHART.lagoon,
   slot_found: CHART.sun,
-  review: "#a1a1a3",
+  review: "#1e1e24",
   booking: CHART.ink,
-  retrying: "#7d7d80",
+  retrying: "#1e1e24",
   booked: CHART.emerald,
   failed: CHART.coral,
 };
@@ -113,7 +113,7 @@ export default function Overview() {
             animate={{ opacity: 1, height: "auto", marginTop: 24 }}
             exit={{ opacity: 0, height: 0, marginTop: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="sheen overflow-hidden rounded-2xl border border-sun-400/40 bg-gradient-to-r from-sun-100 to-white"
+            className="sheen overflow-hidden rounded-2xl border border-navy bg-gradient-to-r from-sun-100 to-white"
           >
             <div className="p-4">
               <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink-900">
@@ -165,7 +165,7 @@ export default function Overview() {
               <div>
                 <h2 className="font-semibold">{t("ov.activity")}</h2>
                 <p className="text-xs text-ink-400">
-                  <motion.span key={state.checks} initial={{ color: "#404045" }} animate={{ color: "#a1a1a3" }} transition={{ duration: 1.2 }}>
+                  <motion.span key={state.checks} initial={{ color: "#1e1e24" }} animate={{ color: "#1e1e24" }} transition={{ duration: 1.2 }}>
                     {state.checks.toLocaleString()}
                   </motion.span>{" "}
                   {lang === "fr" ? "vérifications aujourd'hui" : "checks today"}
@@ -185,7 +185,7 @@ export default function Overview() {
                 {t("common.viewAll")} <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </div>
-            <ul className="divide-y divide-ink-100">
+            <ul className="divide-y divide-navy">
               <AnimatePresence initial={false} mode="popLayout">
                 {upcoming.map((j) => {
                   const c = clientOf(j.clientId)!;
@@ -220,7 +220,7 @@ export default function Overview() {
 
         <div className="grid min-w-0 grid-cols-1 content-start gap-6">
           <Reveal className="card overflow-hidden">
-            <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-navy px-5 py-4">
               <h2 className="flex items-center gap-2.5 font-semibold">
                 <AnimatedRadar className="h-7 w-7" running={state.running} />
                 {t("ov.feed")}
@@ -233,7 +233,7 @@ export default function Overview() {
                   <motion.li
                     key={f.id}
                     layout
-                    initial={{ opacity: 0, y: -16, backgroundColor: "rgb(251 246 239)" }}
+                    initial={{ opacity: 0, y: -16, backgroundColor: "rgb(255 255 255)" }}
                     animate={{ opacity: 1, y: 0, backgroundColor: "rgb(255 255 255 / 0)" }}
                     transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                     className="flex items-center gap-3 rounded-xl px-2 py-2.5"
@@ -276,7 +276,7 @@ export default function Overview() {
             <div className="grid gap-3">
               {CENTERS.map((c, i) => (
                 <motion.div whileHover="hover" key={c.id} className="flex items-center gap-3 rounded-xl bg-ink-50 px-3 py-2.5 transition-colors duration-300 hover:bg-lagoon-50">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-ink-700 ring-1 ring-ink-100">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-ink-700 ring-1 ring-navy">
                     <AnimIcon icon={Building2} hover="bounce" className="h-4 w-4" delay={i * 0.15} />
                   </span>
                   <div className="flex-1">

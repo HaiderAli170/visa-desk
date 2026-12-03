@@ -52,7 +52,7 @@ export default function JobsPage() {
                 {state.jobs.map((j) => {
                   const c = clientOf(j.clientId);
                   return (
-                    <motion.tr layout key={j.id} className="border-t border-ink-100">
+                    <motion.tr layout key={j.id} className="border-t border-navy">
                       <td className="px-5 py-3">
                         <p className="font-medium">{c?.name}</p>
                         <p className="font-mono text-[11px] text-ink-400">
@@ -90,14 +90,14 @@ export default function JobsPage() {
           </div>
         </section>
 
-        <section className="flex flex-col overflow-hidden rounded-[1.25rem] bg-ink-950 text-ink-200">
-          <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-4">
+        <section className="flex flex-col on-dark overflow-hidden rounded-[1.25rem] bg-ink-950 text-white">
+          <div className="flex flex-wrap items-center gap-3 border-b border-white px-5 py-4">
             <AnimIcon icon={Terminal} loop="pop" className="h-4 w-4 text-cream" />
             <h2 className="font-semibold text-white">{t("jb.logs")}</h2>
-            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-cream">{t("common.sim")}</span>
+            <span className="rounded-full px-2 py-0.5 text-[10px] font-medium text-white ring-1 ring-white">{t("common.sim")}</span>
             <div className="ml-auto flex gap-1 text-[11px]">
               {(["all", "success", "warn", "error"] as const).map((l) => (
-                <button key={l} onClick={() => setLevel(l)} className={cn("rounded-md px-2 py-1 capitalize", level === l ? "bg-white/10 text-white" : "text-ink-400 hover:text-white")}>
+                <button key={l} onClick={() => setLevel(l)} className={cn("rounded-md px-2 py-1 capitalize", level === l ? "bg-white text-navy" : "text-white hover:bg-white hover:text-navy")}>
                   {l === "all" ? t("common.all") : `${l} ${counts[l]}`}
                 </button>
               ))}
@@ -112,7 +112,7 @@ export default function JobsPage() {
                   <motion.li
                     key={l.id}
                     layout
-                    initial={{ opacity: 0, x: -12, backgroundColor: "rgb(30 30 36 / 0.12)" }}
+                    initial={{ opacity: 0, x: -12, backgroundColor: "rgb(30 30 36 / 0)" }}
                     animate={{ opacity: 1, x: 0, backgroundColor: "rgb(30 30 36 / 0)" }}
                     transition={{ duration: 0.7 }}
                     className="flex gap-3 rounded-lg px-2 py-1.5"
@@ -121,7 +121,7 @@ export default function JobsPage() {
                     <span className="mt-0.5 shrink-0"><AnimIcon icon={Icon} hover="pop" className={cn("h-3.5 w-3.5", L.cls)} /></span>
                     <span className="min-w-0 flex-1 leading-relaxed">
                       {l.jobId && <span className="mr-1.5 text-ink-400">[{l.jobId}]</span>}
-                      {l.center && <span className="mr-1.5 text-cream/80">{l.center}</span>}
+                      {l.center && <span className="mr-1.5 text-cream">{l.center}</span>}
                       <span className={"text-cream"}>{l.message[lang]}</span>
                     </span>
                   </motion.li>

@@ -43,16 +43,16 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                   <Link
                     href={n.href}
                     onClick={onNavigate}
-                    className={cn("relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors", active ? "text-white" : "text-ink-300 hover:bg-white/5 hover:text-white")}
+                    className={cn("relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors", active ? "text-navy" : "text-white hover:bg-white hover:text-navy")}
                   >
-                    {active && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl bg-white/10 ring-1 ring-white/10" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+                    {active && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl bg-white" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
                     {active && <motion.span layoutId="nav-bar" className="absolute -left-4 top-2 bottom-2 w-1 rounded-r-full bg-cream" />}
                     <span className="relative inline-flex">
                       <AnimIcon icon={Icon} hover={n.anim} className="h-[18px] w-[18px]" />
                     </span>
                     <span className="relative">{t(n.key)}</span>
                     {n.key === "nav.queue" && review > 0 && (
-                      <span className="relative ml-auto rounded-full bg-cream px-1.5 py-0.5 text-[10px] font-semibold text-navy">{review}</span>
+                      <span className="relative ml-auto rounded-full bg-white px-1.5 py-0.5 text-[10px] font-semibold text-navy ring-1 ring-navy">{review}</span>
                     )}
                   </Link>
                 </motion.li>
@@ -68,7 +68,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 function SideFooter() {
   const { t } = useI18n();
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+    <div className="rounded-2xl border border-white p-4">
       <div className="flex items-center gap-2 text-cream">
         <AnimIcon icon={FlaskConical} loop="float" hover="wiggle" className="h-4 w-4" />
         <span className="text-xs font-semibold">{t("common.sim")}</span>
@@ -87,7 +87,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-ink-50">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col justify-between bg-ink-900 px-4 py-6 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 on-dark hidden w-64 flex-col justify-between bg-ink-900 px-4 py-6 lg:flex">
         <div>
           <Link href="/" className="mb-8 block px-2">
             <Logo dark />
@@ -103,7 +103,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <>
             <motion.div className="fixed inset-0 z-40 bg-ink-950/50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
             <motion.aside
-              className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col justify-between bg-ink-900 px-4 py-6 lg:hidden"
+              className="fixed inset-y-0 left-0 z-50 on-dark flex w-72 flex-col justify-between bg-ink-900 px-4 py-6 lg:hidden"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
@@ -112,7 +112,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <div>
                 <div className="mb-8 flex items-center justify-between px-2">
                   <Logo dark />
-                  <button onClick={() => setOpen(false)} className="rounded-lg p-1.5 text-ink-300 hover:bg-white/10" aria-label="Close menu">
+                  <button onClick={() => setOpen(false)} className="rounded-lg p-1.5 text-ink-300 " aria-label="Close menu">
                     <X className="h-5 w-5" />
                   </button>
                 </div>
@@ -125,35 +125,35 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </AnimatePresence>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 border-b border-ink-100 bg-white">
+        <header className="sticky top-0 z-20 border-b border-navy bg-white">
           <div className="flex h-16 items-center gap-3 px-4 md:px-8">
             <button onClick={() => setOpen(true)} className="rounded-lg p-2 text-ink-600 hover:bg-ink-100 lg:hidden" aria-label="Open menu">
               <Menu className="h-5 w-5" />
             </button>
             <div className="relative hidden max-w-md flex-1 md:block">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
-              <input placeholder={t("common.search")} className="h-10 w-full rounded-xl border border-ink-100 bg-ink-50 pl-9 pr-14 text-sm outline-none transition focus:border-lagoon-400 focus:bg-white focus:ring-4 focus:ring-lagoon-100" />
-              <kbd className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-ink-200 bg-white px-1.5 py-0.5 text-[10px] text-ink-400">⌘K</kbd>
+              <input placeholder={t("common.search")} className="h-10 w-full rounded-xl border border-navy bg-ink-50 pl-9 pr-14 text-sm outline-none transition focus:border-lagoon-400 focus:bg-white focus:ring-4 focus:ring-navy" />
+              <kbd className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-navy bg-white px-1.5 py-0.5 text-[10px] text-ink-400">⌘K</kbd>
             </div>
             <div className="ml-auto flex items-center gap-2">
               <button
                 onClick={toggle}
                 className={cn(
                   "flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition",
-                  state.running ? "bg-lagoon-50 text-lagoon-700 ring-1 ring-lagoon-100" : "bg-ink-100 text-ink-500",
+                  state.running ? "bg-navy text-white" : "bg-white text-navy ring-1 ring-navy",
                 )}
               >
                 <span className="relative flex h-2 w-2">
-                  {state.running && <span className="absolute inset-0 rounded-full bg-lagoon-500 animate-pulse-ring" />}
-                  <span className={cn("relative h-2 w-2 rounded-full", state.running ? "bg-lagoon-500" : "bg-ink-400")} />
+                  {state.running && <span className="absolute inset-0 rounded-full bg-white animate-pulse-ring" />}
+                  <span className={cn("relative h-2 w-2 rounded-full", state.running ? "bg-white" : "bg-navy")} />
                 </span>
                 {state.running ? t("common.live") : t("common.paused")}
                 {state.running ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
               </button>
-              <div className="flex rounded-full bg-ink-100 p-0.5 text-xs font-semibold">
+              <div className="flex rounded-full p-0.5 text-xs font-semibold ring-1 ring-navy">
                 {(["fr", "en"] as const).map((l) => (
-                  <button key={l} onClick={() => setLang(l)} className={cn("relative rounded-full px-2.5 py-1 uppercase transition-colors", lang === l ? "text-ink-900" : "text-ink-400")}>
-                    {lang === l && <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-full bg-white" />}
+                  <button key={l} onClick={() => setLang(l)} className={cn("relative rounded-full px-2.5 py-1 uppercase transition-colors", lang === l ? "text-white" : "text-navy")}>
+                    {lang === l && <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-full bg-navy" />}
                     <span className="relative">{l}</span>
                   </button>
                 ))}

@@ -3,51 +3,58 @@
 @theme {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
-  /* Palette: three colours only. Navy #1e1e24 (sidebar, buttons, text, borders), white #ffffff (cards, bars, inputs) and soft #f6f6f6 (page background, fills, hovers). */
-  --color-ink-950: #1e1e24;
-  --color-ink-900: #1e1e24;
-  --color-ink-800: #1e1e24;
-  --color-ink-700: #1e1e24;
-  --color-ink-600: #1e1e24;
-  --color-ink-500: #1e1e24;
-  --color-ink-400: #1e1e24;
-  --color-ink-300: #1e1e24;
-  --color-ink-200: #f6f6f6;
-  --color-ink-100: #f6f6f6;
-  --color-ink-50: #f6f6f6;
+  /* Palette: three colours only.
+     #fbfef9 light  - page, cards, bars, and text on dark/blue
+     #191923 dark   - text, sidebar, dark sections
+     #0e79b2 blue   - buttons, active states, borders, charts, logo */
+  --color-sky-100: #fbfef9;
+  --color-sky-200: #0e79b2;
+  --color-sky-300: #0e79b2;
 
-  --color-lagoon-700: #1e1e24;
-  --color-lagoon-600: #1e1e24;
-  --color-lagoon-500: #1e1e24;
-  --color-lagoon-400: #1e1e24;
-  --color-lagoon-100: #f6f6f6;
-  --color-lagoon-50: #f6f6f6;
+  --color-ink-950: #191923;
+  --color-ink-900: #191923;
+  --color-ink-800: #191923;
+  --color-ink-700: #191923;
+  --color-ink-600: #191923;
+  --color-ink-500: #191923;
+  --color-ink-400: #191923;
+  --color-ink-300: #191923;
+  --color-ink-200: #fbfef9;
+  --color-ink-100: #fbfef9;
+  --color-ink-50: #fbfef9;
 
-  --color-sun-600: #1e1e24;
-  --color-sun-500: #1e1e24;
-  --color-sun-400: #1e1e24;
-  --color-sun-100: #f6f6f6;
+  --color-lagoon-700: #0e79b2;
+  --color-lagoon-600: #0e79b2;
+  --color-lagoon-500: #0e79b2;
+  --color-lagoon-400: #0e79b2;
+  --color-lagoon-100: #fbfef9;
+  --color-lagoon-50: #fbfef9;
 
-  --color-coral-600: #1e1e24;
-  --color-coral-500: #1e1e24;
-  --color-coral-100: #f6f6f6;
+  --color-sun-600: #0e79b2;
+  --color-sun-500: #0e79b2;
+  --color-sun-400: #0e79b2;
+  --color-sun-100: #fbfef9;
 
-  --color-emerald-700: #1e1e24;
-  --color-emerald-500: #1e1e24;
-  --color-emerald-400: #1e1e24;
-  --color-emerald-100: #f6f6f6;
-  --color-emerald-50: #f6f6f6;
+  --color-coral-600: #0e79b2;
+  --color-coral-500: #0e79b2;
+  --color-coral-100: #fbfef9;
 
-  --color-orange-600: #1e1e24;
-  --color-orange-500: #1e1e24;
-  --color-orange-50: #f6f6f6;
+  --color-emerald-700: #0e79b2;
+  --color-emerald-500: #0e79b2;
+  --color-emerald-400: #0e79b2;
+  --color-emerald-100: #fbfef9;
+  --color-emerald-50: #fbfef9;
 
-  --color-white: #ffffff;
-  --color-navy: #1e1e24;
-  --color-cream: #f6f6f6;
-  --color-ivory: #f6f6f6;
-  --color-sage-200: #f6f6f6;
-  --color-sand-200: #f6f6f6;
+  --color-orange-600: #0e79b2;
+  --color-orange-500: #0e79b2;
+  --color-orange-50: #fbfef9;
+
+  --color-white: #fbfef9;
+  --color-navy: #191923;
+  --color-cream: #fbfef9;
+  --color-ivory: #fbfef9;
+  --color-sage-200: #fbfef9;
+  --color-sand-200: #fbfef9;
 
   --animate-pulse-ring: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
   @keyframes pulse-ring {
@@ -58,23 +65,23 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
-  background: #f6f6f6;
+  background: #fbfef9;
   color: var(--color-ink-900);
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: var(--color-navy); color: #ffffff; }
+::selection { background: var(--color-sky-300); color: var(--color-white); }
 
 .grid-bg { background-image: none; }
 
 .card {
-  background: #ffffff;
-  border: 1px solid var(--color-navy);
+  background: #fbfef9;
+  border: 1px solid var(--color-sky-200);
   border-radius: 1.25rem;
 }
 
 .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
-.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-navy); border-radius: 999px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-sky-200); border-radius: 999px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -94,14 +101,14 @@ body {
   transition: border-color 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .card:hover {
-  border-color: var(--color-navy);
+  border-color: var(--color-sky-300);
 }
 
 /* Animated gradient sheen for highlight surfaces. */
 .sheen { position: relative; overflow: hidden; }
 .sheen::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  background: linear-gradient(110deg, transparent 30%, rgb(251 254 249 / 0.45) 50%, transparent 70%);
   transform: translateX(-120%);
   animation: sheen 3.6s ease-in-out infinite;
   pointer-events: none;
@@ -116,35 +123,14 @@ body {
 .marquee { animation: marquee 38s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
 
-/* Inside navy sections every ink/accent tint resolves to white, so text and marks stay readable. */
+/* Inside dark sections text tints turn light; blue accents stay blue. */
 .on-dark {
-  --color-ink-700: #ffffff;
-  --color-ink-600: #ffffff;
-  --color-ink-500: #ffffff;
-  --color-ink-400: #ffffff;
-  --color-ink-300: #ffffff;
-  --color-ink-200: #ffffff;
-  --color-ink-100: #ffffff;
-  --color-ink-50: #ffffff;
-  --color-lagoon-700: #ffffff;
-  --color-lagoon-600: #ffffff;
-  --color-lagoon-500: #ffffff;
-  --color-lagoon-400: #ffffff;
-  --color-lagoon-100: #ffffff;
-  --color-lagoon-50: #ffffff;
-  --color-sun-600: #ffffff;
-  --color-sun-500: #ffffff;
-  --color-sun-400: #ffffff;
-  --color-sun-100: #ffffff;
-  --color-coral-600: #ffffff;
-  --color-coral-500: #ffffff;
-  --color-coral-100: #ffffff;
-  --color-emerald-700: #ffffff;
-  --color-emerald-500: #ffffff;
-  --color-emerald-400: #ffffff;
-  --color-emerald-100: #ffffff;
-  --color-emerald-50: #ffffff;
-  --color-orange-600: #ffffff;
-  --color-orange-500: #ffffff;
-  --color-orange-50: #ffffff;
+  --color-ink-950: #fbfef9;
+  --color-ink-900: #fbfef9;
+  --color-ink-800: #fbfef9;
+  --color-ink-700: #fbfef9;
+  --color-ink-600: #fbfef9;
+  --color-ink-500: #fbfef9;
+  --color-ink-400: #fbfef9;
+  --color-ink-300: #fbfef9;
 }

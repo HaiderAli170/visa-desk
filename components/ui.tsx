@@ -9,18 +9,18 @@ import { useI18n } from "@/lib/i18n";
 export const cn = clsx;
 
 const STATUS_STYLE: Record<JobStatus, string> = {
-  queued: "bg-white text-navy ring-1 ring-navy",
-  watching: "bg-white text-navy ring-1 ring-navy",
-  slot_found: "bg-white text-navy ring-1 ring-navy",
-  booking: "bg-navy text-white",
-  review: "bg-white text-navy ring-1 ring-navy",
-  booked: "bg-white text-navy ring-1 ring-navy",
-  retrying: "bg-white text-navy ring-1 ring-navy",
-  failed: "bg-white text-navy ring-1 ring-navy",
+  queued: "bg-white text-navy ring-1 ring-sky-200",
+  watching: "bg-white text-navy ring-1 ring-sky-200",
+  slot_found: "bg-white text-navy ring-1 ring-sky-200",
+  booking: "bg-sky-300 text-white",
+  review: "bg-white text-navy ring-1 ring-sky-200",
+  booked: "bg-white text-navy ring-1 ring-sky-200",
+  retrying: "bg-white text-navy ring-1 ring-sky-200",
+  failed: "bg-white text-navy ring-1 ring-sky-200",
 };
 
 const DOT: Record<JobStatus, string> = {
-  queued: "bg-ink-400",
+  queued: "bg-sky-300",
   watching: "bg-lagoon-500",
   slot_found: "bg-sun-500",
   booking: "bg-white",
@@ -74,7 +74,7 @@ export function Avatar({ name, size = 32 }: { name: string; size?: number }) {
   return (
     <span
       style={{ width: size, height: size, fontSize: size * 0.36 }}
-      className={cn("inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-semibold text-white", h)}
+      className={cn("inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-semibold text-ink-900", h)}
     >
       {initials}
     </span>
@@ -165,8 +165,8 @@ export function Button({ variant = "primary", className, ...props }: React.Butto
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all active:scale-[0.97] disabled:opacity-50",
         variant === "primary" && "bg-lagoon-500 text-white hover:bg-lagoon-600",
-        variant === "dark" && "bg-ink-900 text-white hover:bg-ink-800",
-        variant === "outline" && "border border-navy bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50",
+        variant === "dark" && "bg-sky-300 text-white hover:bg-sky-200",
+        variant === "outline" && "border border-sky-200 bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50",
         variant === "ghost" && "text-ink-600 hover:bg-ink-100",
         className,
       )}

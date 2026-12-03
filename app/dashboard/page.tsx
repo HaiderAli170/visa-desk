@@ -38,10 +38,10 @@ function Kpi({
   return (
     <motion.div variants={item} whileHover="hover" className="card group relative overflow-hidden p-5">
       <div className="relative flex items-start justify-between">
-        <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-xl text-white ", tone)}>
+        <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink-900 ", tone)}>
           <AnimIcon icon={icon} hover={motionKind} className="h-5 w-5" strokeWidth={2} />
         </span>
-        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">{delta}</span>
+        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-ink-900">{delta}</span>
       </div>
       <p className="relative mt-4 text-[28px] font-semibold leading-none tracking-tight text-ink-900">
         <CountUp value={value} decimals={decimals} suffix={suffix} />
@@ -55,12 +55,12 @@ function Kpi({
 }
 
 const STATUS_COLORS: Record<JobStatus, string> = {
-  queued: "#ffffff",
+  queued: "#fbfef9",
   watching: CHART.lagoon,
   slot_found: CHART.sun,
-  review: "#1e1e24",
-  booking: CHART.ink,
-  retrying: "#1e1e24",
+  review: "#0e79b2",
+  booking: CHART.lagoonLight,
+  retrying: "#191923",
   booked: CHART.emerald,
   failed: CHART.coral,
 };
@@ -100,7 +100,7 @@ export default function Overview() {
       </PageHeader>
 
       <Stagger className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <Kpi id="q" icon={Users} motionKind="bounce" label={t("ov.kpi.queue")} value={inQueue} delta="+3" tone="bg-ink-800" color={CHART.inkMid} spark={[4, 6, 5, 8, 7, 9, 8, 10, inQueue]} />
+        <Kpi id="q" icon={Users} motionKind="bounce" label={t("ov.kpi.queue")} value={inQueue} delta="+3" tone="bg-sky-300" color={CHART.inkMid} spark={[4, 6, 5, 8, 7, 9, 8, 10, inQueue]} />
         <Kpi id="b" icon={CalendarCheck2} motionKind="pop" label={t("ov.kpi.booked")} value={booked} delta="+18%" tone="bg-lagoon-500" color={CHART.lagoon} spark={[22, 26, 25, 31, 34, 33, 39, booked]} />
         <Kpi id="s" icon={Radar} motionKind="spin" label={t("ov.kpi.slots")} value={state.slotsSeen} delta="live" tone="bg-sun-500" color={CHART.sun} spark={[8, 12, 9, 15, 22, 18, 27, state.slotsSeen]} />
         <Kpi id="t" icon={Timer} motionKind="ring" label={t("ov.kpi.speed")} value={2.4} decimals={1} suffix=" s" delta="-0.6 s" tone="bg-coral-500" color={CHART.coral} spark={[4.1, 3.8, 3.6, 3.1, 3, 2.8, 2.6, 2.4]} />
@@ -113,12 +113,12 @@ export default function Overview() {
             animate={{ opacity: 1, height: "auto", marginTop: 24 }}
             exit={{ opacity: 0, height: 0, marginTop: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="sheen overflow-hidden rounded-2xl border border-navy bg-gradient-to-r from-sun-100 to-white"
+            className="sheen overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-r from-sun-100 to-white"
           >
             <div className="p-4">
               <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink-900">
-                <AnimIcon icon={Clock4} loop="ring" hover="ring" className="h-4 w-4 text-sun-600" /> {t("ov.reviewTitle")} ·{" "}
-                <motion.span key={review.length} initial={{ scale: 1.6, color: "#1e1e24" }} animate={{ scale: 1, color: "#1e1e24" }}>
+                <AnimIcon icon={Clock4} loop="ring" hover="ring" className="h-4 w-4 text-ink-900" /> {t("ov.reviewTitle")} ·{" "}
+                <motion.span key={review.length} initial={{ scale: 1.6, color: "#191923" }} animate={{ scale: 1, color: "#191923" }}>
                   {review.length}
                 </motion.span>
               </p>
@@ -165,13 +165,13 @@ export default function Overview() {
               <div>
                 <h2 className="font-semibold">{t("ov.activity")}</h2>
                 <p className="text-xs text-ink-400">
-                  <motion.span key={state.checks} initial={{ color: "#1e1e24" }} animate={{ color: "#1e1e24" }} transition={{ duration: 1.2 }}>
+                  <motion.span key={state.checks} initial={{ color: "#191923" }} animate={{ color: "#191923" }} transition={{ duration: 1.2 }}>
                     {state.checks.toLocaleString()}
                   </motion.span>{" "}
                   {lang === "fr" ? "vérifications aujourd'hui" : "checks today"}
                 </p>
               </div>
-              <span className="flex items-center gap-1.5 rounded-full bg-lagoon-50 px-2.5 py-1 text-[11px] font-medium text-lagoon-700">
+              <span className="flex items-center gap-1.5 rounded-full bg-lagoon-50 px-2.5 py-1 text-[11px] font-medium text-ink-900">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lagoon-500" /> {t("common.live")}
               </span>
             </div>
@@ -181,11 +181,11 @@ export default function Overview() {
           <Reveal className="card p-5" delay={0.05}>
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-semibold">{t("ov.queuePreview")}</h2>
-              <Link href="/dashboard/queue" className="group flex items-center gap-1 text-xs font-medium text-lagoon-600">
+              <Link href="/dashboard/queue" className="group flex items-center gap-1 text-xs font-medium text-ink-900">
                 {t("common.viewAll")} <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </div>
-            <ul className="divide-y divide-navy">
+            <ul className="divide-y divide-sky-200">
               <AnimatePresence initial={false} mode="popLayout">
                 {upcoming.map((j) => {
                   const c = clientOf(j.clientId)!;
@@ -203,7 +203,7 @@ export default function Overview() {
                       <div className="min-w-0 flex-1">
                         <p className="flex items-center gap-2 truncate text-sm font-medium">
                           {c.name}
-                          {c.priority === "urgent" && <span className="rounded bg-coral-100 px-1.5 py-0.5 text-[10px] font-semibold text-coral-600">{t("cl.urgent")}</span>}
+                          {c.priority === "urgent" && <span className="rounded bg-coral-100 px-1.5 py-0.5 text-[10px] font-semibold text-ink-900">{t("cl.urgent")}</span>}
                         </p>
                         <p className="truncate text-xs text-ink-500">
                           <CountryChip code={c.country} showName={false} /> {VISA_TYPES.find((v) => v.id === c.visaType)?.[lang]} · {CENTERS.find((x) => x.id === c.center)?.name}
@@ -220,7 +220,7 @@ export default function Overview() {
 
         <div className="grid min-w-0 grid-cols-1 content-start gap-6">
           <Reveal className="card overflow-hidden">
-            <div className="flex items-center justify-between border-b border-navy px-5 py-4">
+            <div className="flex items-center justify-between border-b border-sky-200 px-5 py-4">
               <h2 className="flex items-center gap-2.5 font-semibold">
                 <AnimatedRadar className="h-7 w-7" running={state.running} />
                 {t("ov.feed")}
@@ -233,12 +233,12 @@ export default function Overview() {
                   <motion.li
                     key={f.id}
                     layout
-                    initial={{ opacity: 0, y: -16, backgroundColor: "rgb(255 255 255)" }}
-                    animate={{ opacity: 1, y: 0, backgroundColor: "rgb(255 255 255 / 0)" }}
+                    initial={{ opacity: 0, y: -16, backgroundColor: "rgb(251 254 249)" }}
+                    animate={{ opacity: 1, y: 0, backgroundColor: "rgb(251 254 249 / 0)" }}
                     transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                     className="flex items-center gap-3 rounded-xl px-2 py-2.5"
                   >
-                    <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl bg-ink-900 text-white">
+                    <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl bg-sky-300 text-white">
                       <span className="text-sm font-semibold leading-none">{f.count}</span>
                       <span className="text-[9px] text-ink-300">{lang === "fr" ? "libres" : "open"}</span>
                     </span>
@@ -276,7 +276,7 @@ export default function Overview() {
             <div className="grid gap-3">
               {CENTERS.map((c, i) => (
                 <motion.div whileHover="hover" key={c.id} className="flex items-center gap-3 rounded-xl bg-ink-50 px-3 py-2.5 transition-colors duration-300 hover:bg-lagoon-50">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-ink-700 ring-1 ring-navy">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-ink-700 ring-1 ring-sky-200">
                     <AnimIcon icon={Building2} hover="bounce" className="h-4 w-4" delay={i * 0.15} />
                   </span>
                   <div className="flex-1">

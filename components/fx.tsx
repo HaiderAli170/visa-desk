@@ -104,15 +104,15 @@ export function FlowLines({ className }: { className?: string }) {
     <svg ref={ref} viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" className={clsx("pointer-events-none", className)} aria-hidden>
       <defs>
         <linearGradient id="flow" x1="0" x2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="0.35" stopColor="#1e1e24" />
-          <stop offset="0.7" stopColor="#1e1e24" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="0" stopColor="#fbfef9" stopOpacity="0" />
+          <stop offset="0.35" stopColor="#0e79b2" />
+          <stop offset="0.7" stopColor="#191923" />
+          <stop offset="1" stopColor="#fbfef9" stopOpacity="0" />
         </linearGradient>
       </defs>
       <g className="flow-group">
         {lines.map((d, i) => (
-          <path key={i} className="flow-path" d={d} fill="none" stroke="url(#flow)" strokeWidth={i % 3 === 0 ? 1.6 : 1} opacity={0.06 + (i % 3) * 0.03} />
+          <path key={i} className="flow-path" d={d} fill="none" stroke="url(#flow)" strokeWidth={i % 3 === 0 ? 1.6 : 1} opacity={0.25 + (i % 3) * 0.1} />
         ))}
       </g>
     </svg>
@@ -128,7 +128,7 @@ export function TiltCard({ children, className, max = 10 }: { children: React.Re
   const ry = useSpring(useTransform(mx, [0, 1], [-max, max]), { stiffness: 200, damping: 18 });
   const gx = useTransform(mx, (v) => `${v * 100}%`);
   const gy = useTransform(my, (v) => `${v * 100}%`);
-  const glare = useMotionTemplate`radial-gradient(420px circle at ${gx} ${gy}, rgb(255 255 255 / 0.55), transparent 45%)`;
+  const glare = useMotionTemplate`radial-gradient(420px circle at ${gx} ${gy}, rgb(251 254 249 / 0.55), transparent 45%)`;
   return (
     <div style={{ perspective: 900 }} className="h-full">
       <motion.div
@@ -195,7 +195,7 @@ export function DrawnUnderline({ className, delay = 1 }: { className?: string; d
       <motion.path
         d="M3 14 C 60 4, 140 4, 200 10 S 280 16, 297 6"
         fill="none"
-        stroke="#1e1e24"
+        stroke="#0e79b2"
         strokeWidth="4"
         strokeLinecap="round"
         initial={{ pathLength: 0, opacity: 0 }}

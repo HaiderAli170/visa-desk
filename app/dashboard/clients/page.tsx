@@ -17,7 +17,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
     </label>
   );
 }
-const input = "h-11 w-full rounded-xl border border-navy bg-white px-3 text-sm outline-none transition focus:border-lagoon-400 focus:ring-4 focus:ring-navy";
+const input = "h-11 w-full rounded-xl border border-sky-200 bg-white px-3 text-sm outline-none transition focus:border-lagoon-400 focus:ring-4 focus:ring-sky-200";
 
 function Drawer({ open, onClose, children, title, sub }: { open: boolean; onClose: () => void; children: React.ReactNode; title: string; sub?: string }) {
   return (
@@ -32,7 +32,7 @@ function Drawer({ open, onClose, children, title, sub }: { open: boolean; onClos
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 340, damping: 36 }}
           >
-            <div className="flex items-start justify-between border-b border-navy px-6 py-5">
+            <div className="flex items-start justify-between border-b border-sky-200 px-6 py-5">
               <div>
                 <h2 className="text-lg font-semibold">{title}</h2>
                 {sub && <p className="mt-0.5 text-xs text-ink-500">{sub}</p>}
@@ -104,7 +104,7 @@ function NewClientForm({ onDone }: { onDone: () => void }) {
               onClick={() => set("country", c.code)}
               className={cn(
                 "flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-sm transition",
-                f.country === c.code ? "border-lagoon-400 bg-lagoon-50 ring-4 ring-navy" : "border-navy",
+                f.country === c.code ? "border-lagoon-400 bg-lagoon-50 ring-4 ring-sky-200" : "border-sky-200",
                 c.status !== "active" && "cursor-not-allowed opacity-50",
               )}
             >
@@ -155,7 +155,7 @@ function NewClientForm({ onDone }: { onDone: () => void }) {
               onClick={() => set("priority", p)}
               className={cn(
                 "flex-1 rounded-xl border px-3 py-2.5 text-sm font-medium transition",
-                f.priority === p ? (p === "urgent" ? "border-coral-500 bg-coral-100 text-coral-600" : "border-lagoon-400 bg-lagoon-50 text-lagoon-700") : "border-navy text-ink-500",
+                f.priority === p ? (p === "urgent" ? "border-coral-500 bg-coral-100 text-ink-900" : "border-lagoon-400 bg-lagoon-50 text-ink-900") : "border-sky-200 text-ink-500",
               )}
             >
               {t(p === "urgent" ? "cl.urgent" : "cl.normal")}
@@ -166,7 +166,7 @@ function NewClientForm({ onDone }: { onDone: () => void }) {
       <Field label={t("cl.notes")}>
         <textarea className={cn(input, "h-20 py-2")} value={f.notes} onChange={(e) => set("notes", e.target.value)} />
       </Field>
-      <div className="sticky bottom-0 -mx-6 mt-2 flex gap-2 border-t border-navy bg-white px-6 py-4">
+      <div className="sticky bottom-0 -mx-6 mt-2 flex gap-2 border-t border-sky-200 bg-white px-6 py-4">
         <Button type="button" variant="outline" className="flex-1" onClick={onDone}>
           {t("common.cancel")}
         </Button>
@@ -205,13 +205,13 @@ function ClientDetail({ c }: { c: Client }) {
         <div className="ml-auto">{job && <StatusBadge status={job.status} />}</div>
       </div>
       {job?.reference && (
-        <div className="mt-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-lagoon-50 p-4 ring-1 ring-navy">
-          <p className="text-xs text-emerald-700">{t("jb.ref")}</p>
+        <div className="mt-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-lagoon-50 p-4 ring-1 ring-sky-200">
+          <p className="text-xs text-ink-900">{t("jb.ref")}</p>
           <p className="font-mono text-lg font-semibold text-ink-900">{job.reference}</p>
           {job.slot && <p className="text-xs text-ink-500">{fmtDate(job.slot.date, lang)} · {job.slot.time}</p>}
         </div>
       )}
-      <dl className="mt-5 divide-y divide-navy rounded-2xl border border-navy">
+      <dl className="mt-5 divide-y divide-sky-200 rounded-2xl border border-sky-200">
         {rows.map(([k, v]) => (
           <div key={k} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
             <dt className="text-ink-500">{k}</dt>
@@ -223,7 +223,7 @@ function ClientDetail({ c }: { c: Client }) {
       {logs.length > 0 && (
         <div className="mt-6">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">{t("jb.logs")}</p>
-          <ol className="relative ml-2 border-l border-navy">
+          <ol className="relative ml-2 border-l border-sky-200">
             {logs.map((l) => (
               <li key={l.id} className="mb-3 ml-4">
                 <span className={cn("absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-white", l.level === "success" ? "bg-emerald-500" : l.level === "error" ? "bg-coral-500" : l.level === "warn" ? "bg-sun-500" : "bg-lagoon-500")} />
@@ -275,10 +275,10 @@ export default function ClientsPage() {
       </PageHeader>
 
       <div className="card overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-navy p-4 md:flex-row md:items-center">
+        <div className="flex flex-col gap-3 border-b border-sky-200 p-4 md:flex-row md:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("common.search")} className="h-10 w-full rounded-xl border border-navy bg-ink-50 pl-9 pr-3 text-sm outline-none focus:border-lagoon-400 focus:bg-white focus:ring-4 focus:ring-navy" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("common.search")} className="h-10 w-full rounded-xl border border-sky-200 bg-ink-50 pl-9 pr-3 text-sm outline-none focus:border-lagoon-400 focus:bg-white focus:ring-4 focus:ring-sky-200" />
           </div>
           <div className="flex items-center gap-1 rounded-xl bg-ink-50 p-1">
             <Filter className="mx-2 h-4 w-4 text-ink-400" />
@@ -316,7 +316,7 @@ export default function ClientsPage() {
                       animate={{ opacity: 1, y: 0, transition: { delay: Math.min(i, 12) * 0.025 } }}
                       exit={{ opacity: 0 }}
                       onClick={() => setSelected(c)}
-                      className="cursor-pointer border-t border-navy transition-colors hover:bg-cream"
+                      className="cursor-pointer border-t border-sky-200 transition-colors hover:bg-cream"
                     >
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
@@ -324,7 +324,7 @@ export default function ClientsPage() {
                           <div>
                             <p className="flex items-center gap-2 font-medium text-ink-900">
                               {c.name}
-                              {c.priority === "urgent" && <span className="rounded bg-coral-100 px-1.5 py-0.5 text-[10px] font-semibold text-coral-600">{t("cl.urgent")}</span>}
+                              {c.priority === "urgent" && <span className="rounded bg-coral-100 px-1.5 py-0.5 text-[10px] font-semibold text-ink-900">{t("cl.urgent")}</span>}
                             </p>
                             <p className="font-mono text-[11px] text-ink-400">{c.passport}</p>
                           </div>
@@ -347,7 +347,7 @@ export default function ClientsPage() {
             </tbody>
           </table>
         </div>
-        <div className="border-t border-navy px-5 py-3 text-xs text-ink-400">
+        <div className="border-t border-sky-200 px-5 py-3 text-xs text-ink-400">
           {rows.length} / {state.clients.length}
         </div>
       </div>

@@ -32,7 +32,7 @@ export default function SettingsPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card p-6 lg:col-span-2">
           <h2 className="font-semibold">{t("se.monitor")}</h2>
-          <div className="mt-2 divide-y divide-navy">
+          <div className="mt-2 divide-y divide-sky-200">
             <Row title={t("se.interval")} sub={lang === "fr" ? "Un rythme raisonnable évite les blocages de compte." : "A sensible pace avoids account lockouts."}>
               <div className="flex rounded-xl bg-ink-50 p-1">
                 {[30, 45, 60, 120].map((v) => (
@@ -69,20 +69,20 @@ export default function SettingsPage() {
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">{t("se.accounts")}</h2>
             <span className="flex items-center gap-1 text-[11px] text-ink-400">
-              <AnimIcon icon={ShieldCheck} loop="pop" className="h-3.5 w-3.5 text-lagoon-600" /> {lang === "fr" ? "Chiffré" : "Encrypted"}
+              <AnimIcon icon={ShieldCheck} loop="pop" className="h-3.5 w-3.5 text-ink-900" /> {lang === "fr" ? "Chiffré" : "Encrypted"}
             </span>
           </div>
           <ul className="mt-4 grid gap-3">
             {OPERATOR_ACCOUNTS.map((a) => (
-              <motion.li key={a.id} whileHover="hover" className="flex items-center gap-3 rounded-xl border border-navy p-3 transition-colors duration-300 hover:border-navy hover:bg-cream">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-900 text-cream">
+              <motion.li key={a.id} whileHover="hover" className="flex items-center gap-3 rounded-xl border border-sky-200 p-3 transition-colors duration-300 hover:border-sky-200 hover:bg-cream">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-300 text-white">
                   <AnimIcon icon={KeyRound} hover="wiggle" className="h-4 w-4" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{a.label}</p>
                   <p className="truncate text-xs text-ink-500">{a.email}</p>
                 </div>
-                <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", a.status === "healthy" ? "bg-emerald-50 text-emerald-700" : "bg-ink-100 text-ink-500")}>{a.status}</span>
+                <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", a.status === "healthy" ? "bg-emerald-50 text-ink-900" : "bg-ink-100 text-ink-500")}>{a.status}</span>
               </motion.li>
             ))}
           </ul>
@@ -102,11 +102,11 @@ export default function SettingsPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 border-t border-navy pt-4">
+          <div className="mt-6 border-t border-sky-200 pt-4">
             <p className="mb-2 text-sm font-medium">{t("se.lang")}</p>
             <div className="flex gap-2">
               {(["fr", "en"] as const).map((l) => (
-                <button key={l} onClick={() => setLang(l)} className={cn("flex-1 rounded-xl border px-3 py-2 text-sm", lang === l ? "border-lagoon-400 bg-lagoon-50 text-lagoon-700" : "border-navy text-ink-500")}>
+                <button key={l} onClick={() => setLang(l)} className={cn("flex-1 rounded-xl border px-3 py-2 text-sm", lang === l ? "border-lagoon-400 bg-lagoon-50 text-ink-900" : "border-sky-200 text-ink-500")}>
                   {l === "fr" ? "Français" : "English"}
                 </button>
               ))}
@@ -118,10 +118,10 @@ export default function SettingsPage() {
           <h2 className="font-semibold">{t("se.countries")}</h2>
           <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {COUNTRIES.map((c) => (
-              <div key={c.code} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2.5", c.status === "active" ? "border-lagoon-400 bg-lagoon-50" : "border-navy", c.status === "waitlist" && "opacity-50")}>
+              <div key={c.code} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2.5", c.status === "active" ? "border-lagoon-400 bg-lagoon-50" : "border-sky-200", c.status === "waitlist" && "opacity-50")}>
                 <span className="text-lg">{c.flag}</span>
                 <span className="flex-1 text-sm">{c.name[lang]}</span>
-                <span className={cn("text-[10px] font-medium", c.status === "active" ? "text-lagoon-700" : "text-ink-400")}>
+                <span className={cn("text-[10px] font-medium", c.status === "active" ? "text-ink-900" : "text-ink-400")}>
                   {c.status === "active" ? t("common.active") : c.status === "soon" ? t("common.soon") : "—"}
                 </span>
               </div>

@@ -6,16 +6,16 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, Res
 
 /** Brand palette used by every chart, so they read as one system. */
 export const CHART = {
-  lagoon: "#1e1e24",
-  lagoonLight: "#1e1e24",
-  lagoonPale: "#ffffff",
-  ink: "#1e1e24",
-  inkMid: "#1e1e24",
-  grid: "#ffffff",
-  axis: "#1e1e24",
-  sun: "#1e1e24",
-  coral: "#1e1e24",
-  emerald: "#1e1e24",
+  lagoon: "#0e79b2",
+  lagoonLight: "#191923",
+  lagoonPale: "#fbfef9",
+  ink: "#191923",
+  inkMid: "#191923",
+  grid: "#fbfef9",
+  axis: "#191923",
+  sun: "#191923",
+  coral: "#0e79b2",
+  emerald: "#0e79b2",
 };
 
 const EASE = "ease-out" as const;
@@ -30,7 +30,7 @@ function useMounted() {
 function TooltipBox({ active, payload, label, unit }: { active?: boolean; payload?: { value: number; name?: string; color?: string }[]; label?: string; unit?: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <motion.div initial={{ opacity: 0, y: 6, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="rounded-xl bg-ink-900 px-3 py-2 text-xs text-white">
+    <motion.div initial={{ opacity: 0, y: 6, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="rounded-xl bg-sky-300 px-3 py-2 text-xs text-white">
       {label && <p className="mb-0.5 text-[10px] text-ink-300">{label}</p>}
       {payload.map((p, i) => (
         <p key={i} className="font-semibold">
@@ -71,7 +71,7 @@ export function ChecksAreaChart({ data, unit }: { data: { h: string; v: number }
             fill="url(#checksFill)"
             animationDuration={1400}
             animationEasing={EASE}
-            activeDot={{ r: 5, fill: "#ffffff", stroke: CHART.lagoon, strokeWidth: 2.5 }}
+            activeDot={{ r: 5, fill: "#fbfef9", stroke: CHART.lagoon, strokeWidth: 2.5 }}
           />
         </AreaChart>
       </ResponsiveContainer>
@@ -90,7 +90,7 @@ export function WeeklyBarChart({ data, highlight }: { data: { d: string; v: numb
           <defs>
             <linearGradient id="barHi" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={CHART.lagoonLight} />
-              <stop offset="100%" stopColor="#1e1e24" />
+              <stop offset="100%" stopColor="#0e79b2" />
             </linearGradient>
           </defs>
           <XAxis dataKey="d" tickLine={false} axisLine={false} tick={{ fill: CHART.axis, fontSize: 10 }} />
@@ -168,7 +168,7 @@ export function SlotsAreaChart({ data, label }: { data: { d: string; v: number }
           <CartesianGrid stroke={CHART.grid} strokeDasharray="4 6" vertical={false} />
           <XAxis dataKey="d" tickLine={false} axisLine={false} tick={{ fill: CHART.axis, fontSize: 10 }} interval={4} />
           <YAxis tickLine={false} axisLine={false} tick={{ fill: CHART.axis, fontSize: 10 }} allowDecimals={false} />
-          <Tooltip content={<TooltipBox unit={label} />} cursor={{ fill: "rgb(30 30 36 / 0)", radius: 6 }} />
+          <Tooltip content={<TooltipBox unit={label} />} cursor={{ fill: "rgb(25 25 35 / 0)", radius: 6 }} />
           <Bar dataKey="v" fill="url(#slotBar)" radius={[6, 6, 2, 2]} animationDuration={900} animationEasing={EASE} />
         </BarChart>
       </ResponsiveContainer>

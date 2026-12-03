@@ -78,14 +78,14 @@ export function AnimatedRadar({ className = "h-12 w-12", running = true }: { cla
     <svg viewBox="0 0 48 48" className={className}>
       <defs>
         <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#1e1e24" stopOpacity="0" />
-          <stop offset="1" stopColor="#1e1e24" stopOpacity="0.55" />
+          <stop offset="0" stopColor="#0e79b2" stopOpacity="0" />
+          <stop offset="1" stopColor="#0e79b2" stopOpacity="0.55" />
         </linearGradient>
       </defs>
-      <circle cx="24" cy="24" r="22" fill="none" stroke="#ffffff" />
-      <circle cx="24" cy="24" r="14" fill="none" stroke="#ffffff" />
-      <circle cx="24" cy="24" r="6" fill="none" stroke="#ffffff" />
-      <path d="M24 2v44M2 24h44" stroke="#ffffff" />
+      <circle cx="24" cy="24" r="22" fill="none" stroke="#fbfef9" />
+      <circle cx="24" cy="24" r="14" fill="none" stroke="#fbfef9" />
+      <circle cx="24" cy="24" r="6" fill="none" stroke="#fbfef9" />
+      <path d="M24 2v44M2 24h44" stroke="#fbfef9" />
       {running && (
         <motion.path
           d="M24 24 L24 2 A22 22 0 0 1 43 13 Z"
@@ -105,13 +105,13 @@ export function AnimatedRadar({ className = "h-12 w-12", running = true }: { cla
           cx={x}
           cy={y}
           r="2"
-          fill="#1e1e24"
+          fill="#0e79b2"
           initial={{ opacity: 0, scale: 0 }}
           animate={running ? { opacity: [0, 1, 0], scale: [0, 1.4, 0.6] } : { opacity: 0.3 }}
           transition={{ duration: 2.6, repeat: Infinity, delay: d }}
         />
       ))}
-      <circle cx="24" cy="24" r="2.5" fill="#1e1e24" />
+      <circle cx="24" cy="24" r="2.5" fill="#0e79b2" />
     </svg>
   );
 }

@@ -78,10 +78,10 @@ const STEPS = [
 function LangSwitch() {
   const { lang, setLang } = useI18n();
   return (
-    <div className="flex rounded-full bg-cream p-0.5 text-xs font-semibold ring-1 ring-navy">
+    <div className="flex rounded-full bg-cream p-0.5 text-xs font-semibold ring-1 ring-sky-200">
       {(["fr", "en"] as const).map((l) => (
-        <button key={l} onClick={() => setLang(l)} className={cn("relative rounded-full px-2.5 py-1 uppercase transition-colors duration-300", lang === l ? "text-ivory" : "text-ink-500")}>
-          {lang === l && <motion.span layoutId="lang-landing" className="absolute inset-0 rounded-full bg-ink-900" />}
+        <button key={l} onClick={() => setLang(l)} className={cn("relative rounded-full px-2.5 py-1 uppercase transition-colors duration-300", lang === l ? "text-white" : "text-ink-500")}>
+          {lang === l && <motion.span layoutId="lang-landing" className="absolute inset-0 rounded-full bg-sky-300" />}
           <span className="relative">{l}</span>
         </button>
       ))}
@@ -95,43 +95,43 @@ function HeroVisual() {
       <svg viewBox="0 0 500 400" className="absolute inset-0 h-full w-full">
         <defs>
           <linearGradient id="route" x1="0" x2="1">
-            <stop offset="0" stopColor="#1e1e24" stopOpacity="0.2" />
-            <stop offset="1" stopColor="#1e1e24" />
+            <stop offset="0" stopColor="#191923" />
+            <stop offset="1" stopColor="#0e79b2" />
           </linearGradient>
           <radialGradient id="glow">
-            <stop offset="0" stopColor="#1e1e24" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#1e1e24" stopOpacity="0" />
+            <stop offset="0" stopColor="#0e79b2" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#0e79b2" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="glow2">
-            <stop offset="0" stopColor="#1e1e24" stopOpacity="0.7" />
-            <stop offset="1" stopColor="#1e1e24" stopOpacity="0" />
+            <stop offset="0" stopColor="#0e79b2" stopOpacity="0.7" />
+            <stop offset="1" stopColor="#0e79b2" stopOpacity="0" />
           </radialGradient>
         </defs>
         {Array.from({ length: 14 }).map((_, r) =>
-          Array.from({ length: 18 }).map((_, c) => <circle key={`${r}-${c}`} cx={20 + c * 27} cy={20 + r * 27} r="1.2" fill="#1e1e24" opacity="0.1" />),
+          Array.from({ length: 18 }).map((_, c) => <circle key={`${r}-${c}`} cx={20 + c * 27} cy={20 + r * 27} r="1.2" fill="#0e79b2" opacity="0.6" />),
         )}
         {/* concentric "orbit" lines */}
         {[70, 110, 150].map((r, i) => (
-          <circle key={r} className="hero-orbit" cx="250" cy="200" r={r} fill="none" stroke="#1e1e24" strokeOpacity={0.12 - i * 0.02} strokeDasharray="2 6" />
+          <circle key={r} className="hero-orbit" cx="250" cy="200" r={r} fill="none" stroke="#0e79b2" strokeOpacity={0.7 - i * 0.12} strokeDasharray="2 6" />
         ))}
         <path id="flight" className="hero-route" d="M110 330 C 160 200, 300 120, 380 80" fill="none" stroke="url(#route)" strokeWidth="2.5" strokeDasharray="6 8" strokeLinecap="round" />
         <circle cx="110" cy="330" r="44" fill="url(#glow)" />
         <circle cx="380" cy="80" r="44" fill="url(#glow2)" />
-        <circle cx="110" cy="330" r="6" fill="#1e1e24" />
-        <circle cx="380" cy="80" r="6" fill="#1e1e24" />
-        <text x="125" y="356" fill="#1e1e24" opacity="0.75" fontSize="13" fontWeight="500">Alger</text>
-        <text x="330" y="60" fill="#1e1e24" opacity="0.75" fontSize="13" fontWeight="500">Den Haag</text>
+        <circle cx="110" cy="330" r="6" fill="#0e79b2" />
+        <circle cx="380" cy="80" r="6" fill="#0e79b2" />
+        <text x="125" y="356" fill="#191923" opacity="0.75" fontSize="13" fontWeight="500">Alger</text>
+        <text x="330" y="60" fill="#191923" opacity="0.75" fontSize="13" fontWeight="500">Den Haag</text>
         <g className="hero-plane">
-          <path d="M-10 0 L10 0 M2 -7 L8 0 L2 7 M-6 -4 L-3 0 L-6 4" stroke="#1e1e24" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M-10 0 L10 0 M2 -7 L8 0 L2 7 M-6 -4 L-3 0 L-6 4" stroke="#191923" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       </svg>
 
       <motion.div
-        className="on-dark hero-card absolute left-0 top-6 w-60 rounded-2xl border border-white bg-white p-4 text-ink-900"
+        className="hero-card absolute left-0 top-6 w-60 rounded-2xl border border-white bg-white p-4 text-ink-900"
         animate={{ y: [0, -8, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       >
-        <div className="flex items-center gap-2 text-xs text-lagoon-700">
+        <div className="flex items-center gap-2 text-xs text-ink-900">
           <span className="relative flex h-2 w-2">
             <span className="absolute inset-0 animate-pulse-ring rounded-full bg-lagoon-500" />
             <span className="relative h-2 w-2 rounded-full bg-lagoon-500" />
@@ -155,24 +155,24 @@ function HeroVisual() {
       </motion.div>
 
       <motion.div
-        className="on-dark hero-card absolute bottom-4 right-0 w-64 rounded-2xl bg-ink-900 p-4 text-ivory"
+        className="on-dark hero-card absolute bottom-4 right-0 w-64 rounded-2xl bg-[#191923] p-4 text-white"
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
       >
         <div className="flex items-center justify-between">
-          <span className="rounded-full bg-lagoon-500 px-2 py-0.5 text-[11px] font-medium text-lagoon-100">Booked</span>
+          <span className="rounded-full bg-lagoon-500 px-2 py-0.5 text-[11px] font-medium text-white">Booked</span>
           <span className="text-[11px] text-ink-300">2.4 s</span>
         </div>
         <p className="mt-2 text-sm font-semibold">Sarah Khelifi</p>
         <p className="text-xs text-ink-300">Court séjour · Tourisme</p>
         <div className="mt-3 flex items-center justify-between rounded-xl px-3 py-2 text-xs ring-1 ring-white">
           <span className="text-ink-300">Ref.</span>
-          <span className="font-mono font-medium text-sand-200">NLD-DEMO-88156</span>
+          <span className="font-mono font-medium text-ink-900">NLD-DEMO-88156</span>
         </div>
       </motion.div>
 
       <motion.div
-        className="on-dark hero-card absolute right-24 top-[46%] hidden rounded-xl bg-sand-200 px-3 py-2 text-xs font-semibold text-ink-900 sm:block"
+        className="hero-card absolute right-24 top-[46%] hidden rounded-xl bg-sand-200 px-3 py-2 text-xs font-semibold text-ink-900 sm:block"
         animate={{ rotate: [-2, 2, -2] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       >
@@ -189,14 +189,14 @@ function Preview3D() {
     <div className="preview-stage relative mx-auto max-w-6xl" style={{ perspective: 1400 }}>
       <div className="preview-3d relative origin-top rounded-[28px] border border-white bg-white p-3" style={{ transformStyle: "preserve-3d" }}>
         <div className="grid grid-cols-[150px_1fr] gap-3 overflow-hidden rounded-[20px] bg-ivory md:grid-cols-[190px_1fr]">
-          <aside className="on-dark flex flex-col gap-2 bg-ink-900 p-4">
+          <aside className="on-dark flex flex-col gap-2 bg-[#191923] p-4">
             <div className="mb-3 flex items-center gap-2">
-              <span className="h-6 w-6 rounded-lg bg-navy" />
+              <span className="h-6 w-6 rounded-lg bg-sky-300" />
               <span className="h-2.5 w-16 rounded-full bg-white" />
             </div>
             {[1, 0, 0, 0, 0, 0].map((a, i) => (
               <span key={i} className={cn("flex items-center gap-2 rounded-lg px-2 py-2", a && "")}>
-                <span className="h-3 w-3 rounded bg-navy" />
+                <span className="h-3 w-3 rounded bg-sky-300" />
                 <span className="h-2 rounded-full bg-white" style={{ width: 50 + ((i * 17) % 40) }} />
               </span>
             ))}
@@ -204,7 +204,7 @@ function Preview3D() {
           <div className="grid gap-3 p-4">
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {[
-                ["9", "bg-ink-800"],
+                ["9", "bg-sky-300"],
                 ["45", "bg-lagoon-500"],
                 ["38", "bg-sun-500"],
                 ["2.4s", "bg-coral-500"],
@@ -222,18 +222,18 @@ function Preview3D() {
                 <svg viewBox="0 0 320 90" className="mt-2 h-28 w-full">
                   <defs>
                     <linearGradient id="pvFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stopColor="#1e1e24" stopOpacity="0.35" />
-                      <stop offset="1" stopColor="#1e1e24" stopOpacity="0" />
+                      <stop offset="0" stopColor="#0e79b2" stopOpacity="0.6" />
+                      <stop offset="1" stopColor="#0e79b2" stopOpacity="0" />
                     </linearGradient>
                   </defs>
                   <path d={`${area} L320 90 L0 90 Z`} fill="url(#pvFill)" />
-                  <path className="pv-line" d={area} fill="none" stroke="#1e1e24" strokeWidth="2.5" />
+                  <path className="pv-line" d={area} fill="none" stroke="#0e79b2" strokeWidth="2.5" />
                 </svg>
               </div>
               <div className="grid gap-2 rounded-xl bg-white p-3">
                 {[0, 1, 2, 3].map((i) => (
                   <div key={i} className="flex items-center gap-2">
-                    <span className={cn("h-6 w-6 rounded-full", ["bg-lagoon-400", "bg-sun-400", "bg-ink-300", "bg-lagoon-500"][i])} />
+                    <span className={cn("h-6 w-6 rounded-full", ["bg-lagoon-400", "bg-sun-400", "bg-sky-300", "bg-lagoon-500"][i])} />
                     <span className="h-2 flex-1 rounded-full bg-ink-100" />
                     <span className={cn("h-4 w-12 rounded-full", i === 1 ? "bg-sun-100" : "bg-lagoon-100")} />
                   </div>
@@ -243,11 +243,11 @@ function Preview3D() {
           </div>
         </div>
         {/* floating depth badges */}
-        <div className="on-dark preview-badge absolute -left-4 top-1/3 hidden rounded-2xl bg-white px-4 py-3 md:block" style={{ transform: "translateZ(80px)" }}>
+        <div className="preview-badge absolute -left-4 top-1/3 hidden rounded-2xl bg-white px-4 py-3 md:block" style={{ transform: "translateZ(80px)" }}>
           <p className="text-[10px] text-ink-400">Alger · 14 Dec</p>
           <p className="text-sm font-semibold text-ink-900">+3 slots opened</p>
         </div>
-        <div className="on-dark preview-badge absolute -right-4 bottom-10 hidden rounded-2xl bg-ink-900 px-4 py-3 text-ivory md:block" style={{ transform: "translateZ(120px)" }}>
+        <div className="on-dark preview-badge absolute -right-4 bottom-10 hidden rounded-2xl bg-[#191923] px-4 py-3 text-white md:block" style={{ transform: "translateZ(120px)" }}>
           <p className="text-[10px] text-ink-300">NLD-DEMO-88156</p>
           <p className="text-sm font-semibold">Booked in 2.4 s ✓</p>
         </div>
@@ -320,7 +320,7 @@ export default function Landing() {
     <div ref={root} className="overflow-x-hidden bg-ivory text-ink-900">
       {/* HERO */}
       <section className="grain relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_15%_20%,#ffffff_0%,transparent_60%),radial-gradient(50%_50%_at_90%_10%,#ffffff_0%,transparent_60%),radial-gradient(40%_40%_at_70%_90%,#ffffff_0%,transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_15%_20%,#fbfef9_0%,transparent_60%),radial-gradient(50%_50%_at_90%_10%,#fbfef9_0%,transparent_60%),radial-gradient(40%_40%_at_70%_90%,#fbfef9_0%,transparent_70%)]" />
         <FlowLines className="absolute inset-0 h-full w-full" />
 
         <LandingNav
@@ -338,7 +338,7 @@ export default function Landing() {
 
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-10 md:px-8 lg:grid-cols-[1.1fr_1fr] lg:pb-24 lg:pt-14">
           <div>
-            <span className="hero-fade inline-flex items-center gap-2 rounded-full border border-navy bg-white px-3 py-1.5 text-xs text-lagoon-700">
+            <span className="hero-fade inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-3 py-1.5 text-xs text-ink-900">
               <AnimIcon icon={ShieldCheck} loop="pop" className="h-3.5 w-3.5" /> {tx("badge")}
             </span>
             <h1 className="mt-6 text-[40px] font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[62px]">
@@ -349,7 +349,7 @@ export default function Landing() {
                 {tx("h1b1")}
               </SplitLines>
               <span className="relative inline-block">
-                <SplitLines key={`c-${lang}`} as="span" by="chars" onScroll={false} delay={0.45} gradient={["#1e1e24", "#1e1e24"]} className="block pb-1 text-lagoon-600">
+                <SplitLines key={`c-${lang}`} as="span" by="chars" onScroll={false} delay={0.45} gradient={["#0e79b2", "#0e79b2"]} className="block pb-1 text-lagoon-600">
                   {tx("h1b2")}
                 </SplitLines>
                 <DrawnUnderline delay={1.2} />
@@ -360,7 +360,7 @@ export default function Landing() {
             </SplitLines>
             <div className="hero-fade mt-8 flex flex-wrap gap-3">
               <Magnetic>
-                <Link href="/dashboard" className="group inline-flex items-center gap-2 rounded-full bg-ink-900 py-3.5 pl-6 pr-2 text-sm font-semibold text-ivory transition-colors duration-300 hover:bg-ink-800">
+                <Link href="/dashboard" className="group inline-flex items-center gap-2 rounded-full bg-sky-300 py-3.5 pl-6 pr-2 text-sm font-semibold text-white transition-colors duration-300 hover:bg-sky-200">
                   {tx("open")}
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sand-200 text-ink-900 transition-transform duration-500 group-hover:-rotate-45">
                     <ArrowRight className="h-4 w-4" />
@@ -368,7 +368,7 @@ export default function Landing() {
                 </Link>
               </Magnetic>
               <Magnetic>
-                <a href="#how" className="inline-flex items-center rounded-full border border-navy bg-white px-6 py-3.5 text-sm font-medium text-ink-800 transition-colors duration-300 hover:bg-white">
+                <a href="#how" className="inline-flex items-center rounded-full border border-sky-200 bg-white px-6 py-3.5 text-sm font-medium text-ink-800 transition-colors duration-300 hover:bg-white">
                   {tx("cta2")}
                 </a>
               </Magnetic>
@@ -379,9 +379,9 @@ export default function Landing() {
         </div>
 
         {/* Countries marquee */}
-        <Marquee className="relative z-10 border-y border-navy bg-white py-4">
+        <Marquee className="relative z-10 border-y border-sky-200 bg-white py-4">
           {COUNTRIES.map((c) => (
-            <span key={c.code} className={cn("flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-1.5 text-sm", c.status === "active" ? "bg-ink-900 text-ivory" : c.status === "waitlist" ? "text-ink-300 line-through" : "bg-white text-ink-700")}>
+            <span key={c.code} className={cn("flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-1.5 text-sm", c.status === "active" ? "bg-sky-300 text-white" : c.status === "waitlist" ? "text-ink-300 line-through" : "bg-white text-ink-700")}>
               <span className="text-base">{c.flag}</span>
               {c.name[lang]}
               <span className="text-[10px] ">· {c.status === "active" ? "V1" : c.status === "waitlist" ? (lang === "fr" ? "liste d'attente" : "waitlist") : lang === "fr" ? "bientôt" : "soon"}</span>
@@ -392,7 +392,7 @@ export default function Landing() {
 
       {/* STATS */}
       <section className="stats mx-auto mt-14 max-w-6xl px-5 md:px-8">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-cream ring-1 ring-navy md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-cream ring-1 ring-sky-200 md:grid-cols-4">
           {[
             ["11", "", tx("s1")],
             ["3", "", tx("s2")],
@@ -414,7 +414,7 @@ export default function Landing() {
       {/* 3D PREVIEW */}
       <section className="px-5 pt-24 md:px-8">
         <div className="mx-auto mb-12 max-w-3xl text-center">
-          <p className="reveal text-xs font-semibold uppercase tracking-[0.2em] text-sun-600">{tx("pvKicker")}</p>
+          <p className="reveal text-xs font-semibold uppercase tracking-[0.2em] text-ink-900">{tx("pvKicker")}</p>
           <SplitLines key={`pv-${lang}`} as="h2" className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
             {tx("pvTitle")}
           </SplitLines>
@@ -425,7 +425,7 @@ export default function Landing() {
       {/* FEATURES */}
       <section id="features" className="mx-auto max-w-7xl px-5 py-28 md:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="reveal text-xs font-semibold uppercase tracking-[0.2em] text-lagoon-600">{tx("fKicker")}</p>
+          <p className="reveal text-xs font-semibold uppercase tracking-[0.2em] text-ink-900">{tx("fKicker")}</p>
           <SplitLines key={`f-${lang}`} as="h2" className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
             {tx("fTitle")}
           </SplitLines>
@@ -440,13 +440,13 @@ export default function Landing() {
             return (
               <div key={title} className={cn("feature-card", f.span)}>
                 <TiltCard className="rounded-3xl">
-                  <motion.div whileHover="hover" className={cn("group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-navy p-7", f.tone)}>
+                  <motion.div whileHover="hover" className={cn("group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-sky-200 p-7", f.tone)}>
                     <svg className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 text-ink-900" viewBox="0 0 100 100" aria-hidden>
                       {[20, 32, 44].map((r) => (
                         <motion.circle key={r} cx="50" cy="50" r={r} fill="none" stroke="currentColor" strokeDasharray="3 5" variants={{ hover: { rotate: 90 } }} transition={{ duration: 1.2, ease: "easeInOut" }} style={{ originX: "50px", originY: "50px" }} />
                       ))}
                     </svg>
-                    <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-900 text-sand-200 transition-colors duration-500 group-hover:bg-lagoon-600 group-hover:text-white" style={{ transform: "translateZ(40px)" }}>
+                    <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-300 text-white transition-colors duration-500 group-hover:bg-sky-200 group-hover:text-white" style={{ transform: "translateZ(40px)" }}>
                       <AnimIcon icon={Icon} hover="tilt" className="h-5 w-5" delay={i * 0.1} />
                     </span>
                     <div className="relative mt-10" style={{ transform: "translateZ(30px)" }}>
@@ -474,8 +474,8 @@ export default function Landing() {
           </div>
           <div className="mt-12 grid gap-5 lg:grid-cols-[1fr_1.3fr]">
             <TiltCard className="rounded-3xl" max={6}>
-              <div className="on-dark reveal relative h-full overflow-hidden rounded-3xl bg-ink-900 p-8 text-ivory">
-                                <span className="relative inline-flex items-center gap-2 rounded-full bg-lagoon-500 px-3 py-1 text-xs font-medium text-lagoon-100 ring-1 ring-navy">
+              <div className="on-dark reveal relative h-full overflow-hidden rounded-3xl bg-[#191923] p-8 text-white">
+                                <span className="relative inline-flex items-center gap-2 rounded-full bg-lagoon-500 px-3 py-1 text-xs font-medium text-white ring-1 ring-sky-200">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cream" /> {tx("v1")}
                 </span>
                 <p className="relative mt-6 text-5xl" style={{ transform: "translateZ(50px)" }}>
@@ -490,7 +490,7 @@ export default function Landing() {
                     ["24/7", lang === "fr" ? "surveillance" : "monitoring"],
                   ].map(([a, b]) => (
                     <div key={b} className="rounded-xl py-3 ring-1 ring-white">
-                      <p className="text-lg font-semibold text-sand-200">{a}</p>
+                      <p className="text-lg font-semibold text-ink-900">{a}</p>
                       <p className="text-[11px] text-ink-300">{b}</p>
                     </div>
                   ))}
@@ -498,7 +498,7 @@ export default function Landing() {
               </div>
             </TiltCard>
             <div className="reveal grid content-start gap-4">
-              <div className="rounded-3xl border border-navy bg-ivory p-6">
+              <div className="rounded-3xl border border-sky-200 bg-ivory p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">{tx("later")}</p>
                 <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {soon.map((c, i) => (
@@ -508,7 +508,7 @@ export default function Landing() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.05 }}
-                      whileHover={{ y: -3, backgroundColor: "#ffffff" }}
+                      whileHover={{ y: -3, backgroundColor: "#fbfef9" }}
                       className="flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-sm text-ink-700"
                     >
                       <span className="text-lg">{c.flag}</span>
@@ -521,7 +521,7 @@ export default function Landing() {
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">{tx("wait")}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {wait.map((c) => (
-                    <span key={c.code} className="flex items-center gap-2 rounded-xl bg-ink-100 px-3 py-2.5 text-sm text-ink-400 line-through decoration-ink-300">
+                    <span key={c.code} className="flex items-center gap-2 rounded-xl bg-ink-100 px-3 py-2.5 text-sm text-ink-400 line-through decoration-sky-300">
                       <span className="text-lg grayscale">{c.flag}</span>
                       {c.name[lang]}
                     </span>
@@ -541,12 +541,12 @@ export default function Landing() {
         </SplitLines>
         <div className="steps relative mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
           <svg className="absolute left-[12%] right-[12%] top-2 hidden h-12 w-[76%] md:block" viewBox="0 0 1000 48" preserveAspectRatio="none" aria-hidden>
-            <path d="M0 24 C 120 -6, 210 54, 333 24 S 540 -6, 666 24 S 880 54, 1000 24" fill="none" stroke="#ffffff" strokeWidth="2" strokeDasharray="4 6" />
+            <path d="M0 24 C 120 -6, 210 54, 333 24 S 540 -6, 666 24 S 880 54, 1000 24" fill="none" stroke="#191923" strokeWidth="2" strokeDasharray="4 6" />
             <path className="steps-line" d="M0 24 C 120 -6, 210 54, 333 24 S 540 -6, 666 24 S 880 54, 1000 24" fill="none" stroke="url(#stepGrad)" strokeWidth="3" strokeLinecap="round" pathLength={1} strokeDasharray="1" />
             <defs>
               <linearGradient id="stepGrad" x1="0" x2="1">
-                <stop offset="0" stopColor="#1e1e24" />
-                <stop offset="1" stopColor="#1e1e24" />
+                <stop offset="0" stopColor="#191923" />
+                <stop offset="1" stopColor="#0e79b2" />
               </linearGradient>
             </defs>
           </svg>
@@ -555,10 +555,10 @@ export default function Landing() {
             const [title, body] = s[lang];
             return (
               <motion.div key={title} whileHover="hover" className="step relative text-center">
-                <span className="relative z-10 mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-lagoon-600 ring-1 ring-navy">
+                <span className="relative z-10 mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-ink-900 ring-1 ring-sky-200">
                   <AnimIcon icon={Icon} hover="pop" loop="float" className="h-6 w-6" delay={i * 0.2} />
                 </span>
-                <p className="mt-5 text-xs font-semibold text-sun-600">0{i + 1}</p>
+                <p className="mt-5 text-xs font-semibold text-ink-900">0{i + 1}</p>
                 <h3 className="mt-1 text-lg font-semibold">{title}</h3>
                 <p className="mx-auto mt-2 max-w-[240px] text-sm text-ink-500">{body}</p>
               </motion.div>
@@ -569,7 +569,7 @@ export default function Landing() {
 
       {/* CTA */}
       <section className="px-5 pb-20 md:px-8">
-        <div className="on-dark reveal relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-ink-900 px-8 py-16 text-center text-ivory md:py-24">
+        <div className="on-dark reveal relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-[#191923] px-8 py-16 text-center text-white md:py-24">
           <div className="grid-bg-dark absolute inset-0" />
           <SplitLines key={`cta-${lang}`} as="h2" className="relative mx-auto max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">
             {tx("ctaTitle")}
@@ -579,7 +579,7 @@ export default function Landing() {
             <Magnetic strength={0.4}>
               <Link href="/dashboard" className="group inline-flex items-center gap-2 rounded-full bg-sand-200 py-3.5 pl-7 pr-2 text-sm font-semibold text-ink-900 transition-colors duration-300 hover:bg-ivory">
                 {tx("open")}
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink-900 text-sand-200 transition-transform duration-500 group-hover:-rotate-45">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-300 text-white transition-transform duration-500 group-hover:-rotate-45">
                   <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>
@@ -588,7 +588,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="border-t border-navy">
+      <footer className="border-t border-sky-200">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-xs text-ink-400 md:flex-row md:items-center md:justify-between md:px-8">
           <Logo />
           <p className="max-w-3xl leading-relaxed">{tx("foot")}</p>

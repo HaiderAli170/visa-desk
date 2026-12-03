@@ -58,7 +58,7 @@ export function LandingNav({ links, cta, ctaHref, right }: { links: NavLink[]; c
           transition={SPRING}
           className={cn(
             "relative flex w-full items-center justify-between overflow-hidden",
-            scrolled ? "mt-3 max-w-4xl rounded-full bg-white py-2 pl-4 pr-2 ring-1 ring-navy" : "mt-0 max-w-7xl rounded-none bg-transparent px-5 py-5 md:px-8",
+            scrolled ? "mt-3 max-w-4xl rounded-full bg-white py-2 pl-4 pr-2 ring-1 ring-sky-200" : "mt-0 max-w-7xl rounded-none bg-transparent px-5 py-5 md:px-8",
           )}
         >
           <motion.div layout="position" transition={SPRING}>
@@ -80,10 +80,10 @@ export function LandingNav({ links, cta, ctaHref, right }: { links: NavLink[]; c
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ ...SPRING, delay: 0.15 + i * 0.06 }}
               >
-                {hover === l.href && <motion.span layoutId="landing-nav-hover" className="absolute inset-0 rounded-full bg-navy" transition={SPRING} />}
+                {hover === l.href && <motion.span layoutId="landing-nav-hover" className="absolute inset-0 rounded-full bg-sky-300" transition={SPRING} />}
                 <span className="relative">{l.label}</span>
                 {active === l.href && hover !== l.href && (
-                  <motion.span layoutId="landing-nav-active" className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-navy" transition={SPRING} />
+                  <motion.span layoutId="landing-nav-active" className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-sky-300" transition={SPRING} />
                 )}
               </motion.a>
             ))}
@@ -91,14 +91,14 @@ export function LandingNav({ links, cta, ctaHref, right }: { links: NavLink[]; c
 
           <motion.div layout="position" transition={SPRING} className="flex items-center gap-2">
             {right}
-            <Link href={ctaHref} className="group hidden items-center gap-1.5 overflow-hidden rounded-full bg-navy py-2 pl-4 pr-3 text-sm font-medium text-white sm:inline-flex">
+            <Link href={ctaHref} className="group hidden items-center gap-1.5 overflow-hidden rounded-full bg-sky-300 py-2 pl-4 pr-3 text-sm font-medium text-white sm:inline-flex">
               <span>{cta}</span>
               <span className="relative inline-flex h-4 w-4 overflow-hidden">
                 <ArrowRight className="absolute h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-5" />
                 <ArrowRight className="absolute h-4 w-4 -translate-x-5 transition-transform duration-300 ease-out group-hover:translate-x-0" />
               </span>
             </Link>
-            <button onClick={() => setOpen((o) => !o)} className="rounded-full p-2 text-ink-900 ring-1 ring-navy md:hidden" aria-label={open ? "Close menu" : "Open menu"}>
+            <button onClick={() => setOpen((o) => !o)} className="rounded-full p-2 text-ink-900 ring-1 ring-sky-200 md:hidden" aria-label={open ? "Close menu" : "Open menu"}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span key={open ? "x" : "m"} className="block" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }}>
                   {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -107,7 +107,7 @@ export function LandingNav({ links, cta, ctaHref, right }: { links: NavLink[]; c
             </button>
           </motion.div>
 
-          <motion.span className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-navy" style={{ scaleX: progress, opacity: scrolled ? 1 : 0 }} />
+          <motion.span className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-sky-300" style={{ scaleX: progress, opacity: scrolled ? 1 : 0 }} />
         </motion.div>
       </motion.header>
 
@@ -115,7 +115,7 @@ export function LandingNav({ links, cta, ctaHref, right }: { links: NavLink[]; c
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-x-3 top-20 z-40 rounded-3xl bg-white p-3 ring-1 ring-navy md:hidden"
+            className="fixed inset-x-3 top-20 z-40 rounded-3xl bg-white p-3 ring-1 ring-sky-200 md:hidden"
             initial={{ opacity: 0, y: -12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.97 }}
@@ -134,7 +134,7 @@ export function LandingNav({ links, cta, ctaHref, right }: { links: NavLink[]; c
                 {l.label}
               </motion.a>
             ))}
-            <Link href={ctaHref} className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-navy px-4 py-3 text-sm font-medium text-white">
+            <Link href={ctaHref} className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-sky-300 px-4 py-3 text-sm font-medium text-white">
               {cta} <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>

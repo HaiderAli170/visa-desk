@@ -39,7 +39,7 @@ export default function SlotsPage() {
   return (
     <div>
       <PageHeader title={t("sl.title")} sub={t("sl.sub")}>
-        <span className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs text-ink-500 ring-1 ring-navy">
+        <span className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs text-ink-500 ring-1 ring-sky-200">
           {t("sl.interval")}: <b className="text-ink-800">{state.settings.intervalSec}s</b>
         </span>
       </PageHeader>
@@ -53,11 +53,11 @@ export default function SlotsPage() {
               onClick={() => setCountry(x.code)}
               className={cn(
                 "relative flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm transition",
-                country === x.code ? "text-white" : "bg-white text-ink-600 ring-1 ring-navy hover:ring-navy",
+                country === x.code ? "text-white" : "bg-white text-ink-600 ring-1 ring-sky-200 hover:ring-sky-200",
                 x.status === "waitlist" && country !== x.code && "opacity-50",
               )}
             >
-              {country === x.code && <motion.span layoutId="country-pill" className="absolute inset-0 rounded-xl bg-ink-900" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+              {country === x.code && <motion.span layoutId="country-pill" className="absolute inset-0 rounded-xl bg-sky-300" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
               <span className="relative text-lg leading-none">{x.flag}</span>
               <span className="relative">{x.name[lang]}</span>
               {x.status === "active" && <span className="relative h-1.5 w-1.5 rounded-full bg-lagoon-400" />}
@@ -81,7 +81,7 @@ export default function SlotsPage() {
                   ? "Prévu après la version 1. La structure est déjà prête pour l'ajouter."
                   : "Planned after version one. The structure is ready to add it."}
             </p>
-            <span className={cn("mt-5 rounded-full px-3 py-1 text-xs font-medium", c.status === "waitlist" ? "bg-ink-100 text-ink-500" : "bg-sun-100 text-sun-600")}>
+            <span className={cn("mt-5 rounded-full px-3 py-1 text-xs font-medium", c.status === "waitlist" ? "bg-ink-100 text-ink-500" : "bg-sun-100 text-ink-900")}>
               {c.status === "waitlist" ? t("common.waitlist") : t("common.soon")}
             </span>
           </motion.div>
@@ -135,7 +135,7 @@ export default function SlotsPage() {
                   </h2>
                   <div className="flex items-center gap-3 text-[11px] text-ink-500">
                     <span className="flex items-center gap-1">
-                      <span className="h-3 w-3 rounded bg-ink-50 ring-1 ring-navy" /> {t("sl.none")}
+                      <span className="h-3 w-3 rounded bg-ink-50 ring-1 ring-sky-200" /> {t("sl.none")}
                     </span>
                     <span className="flex items-center gap-1">
                       <span className="h-3 w-3 rounded bg-lagoon-100" /> 1–2
@@ -169,8 +169,8 @@ export default function SlotsPage() {
                         className={cn(
                           "relative flex aspect-square flex-col items-center justify-center rounded-xl text-xs transition-colors sm:aspect-[1.2]",
                           closed && "cursor-not-allowed bg-[repeating-linear-gradient(135deg,var(--color-ink-50),var(--color-ink-50)_4px,white_4px,white_8px)] text-ink-300",
-                          !closed && d.slots === 0 && "bg-ink-50 text-ink-500 ring-1 ring-navy",
-                          !closed && d.slots > 0 && d.slots < 3 && "bg-lagoon-100 text-lagoon-700",
+                          !closed && d.slots === 0 && "bg-ink-50 text-ink-500 ring-1 ring-sky-200",
+                          !closed && d.slots > 0 && d.slots < 3 && "bg-lagoon-100 text-ink-900",
                           !closed && d.slots >= 3 && "bg-lagoon-500 text-white ",
                           sel && "ring-2 ring-ink-900 ring-offset-2",
                         )}
@@ -196,7 +196,7 @@ export default function SlotsPage() {
                 <div className="mb-4 flex items-center justify-between">
                   <h2 className="font-semibold">{t("sl.matching")}</h2>
                   {day && (
-                    <button onClick={() => setDay(null)} className="rounded-full bg-ink-900 px-2.5 py-1 text-[11px] text-white">
+                    <button onClick={() => setDay(null)} className="rounded-full bg-sky-300 px-2.5 py-1 text-[11px] text-white">
                       {fmtDate(day, lang)} ✕
                     </button>
                   )}
@@ -211,7 +211,7 @@ export default function SlotsPage() {
                     {matching.map((j) => {
                       const cl = clientOf(j.clientId)!;
                       return (
-                        <motion.li key={j.id} layout initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-3 rounded-xl border border-navy p-3">
+                        <motion.li key={j.id} layout initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-3 rounded-xl border border-sky-200 p-3">
                           <Avatar name={cl.name} />
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-medium">{cl.name}</p>

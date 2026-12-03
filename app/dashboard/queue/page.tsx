@@ -8,10 +8,10 @@ import { useI18n, type DictKey } from "@/lib/i18n";
 import { useNow, useSim } from "@/lib/sim";
 
 const COLUMNS: { key: string; title: DictKey; statuses: JobStatus[]; accent: string }[] = [
-  { key: "q", title: "st.queued", statuses: ["queued"], accent: "bg-ink-400" },
+  { key: "q", title: "st.queued", statuses: ["queued"], accent: "bg-sky-300" },
   { key: "w", title: "st.watching", statuses: ["watching"], accent: "bg-lagoon-500" },
   { key: "r", title: "st.review", statuses: ["slot_found", "review"], accent: "bg-sun-500" },
-  { key: "b", title: "st.booking", statuses: ["booking", "retrying"], accent: "bg-ink-800" },
+  { key: "b", title: "st.booking", statuses: ["booking", "retrying"], accent: "bg-sky-300" },
   { key: "d", title: "st.booked", statuses: ["booked"], accent: "bg-emerald-500" },
   { key: "f", title: "st.failed", statuses: ["failed"], accent: "bg-coral-500" },
 ];
@@ -24,7 +24,7 @@ export default function QueuePage() {
   return (
     <div>
       <PageHeader title={t("q.title")} sub={t("q.sub")}>
-        <span className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs text-ink-500 ring-1 ring-navy">
+        <span className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs text-ink-500 ring-1 ring-sky-200">
           <Users className="h-4 w-4" /> {state.jobs.length} jobs · 🇳🇱
         </span>
       </PageHeader>
@@ -60,8 +60,8 @@ export default function QueuePage() {
                             exit={{ opacity: 0, scale: 0.9 }}
                             transition={{ type: "spring", stiffness: 380, damping: 32 }}
                             className={cn(
-                              "rounded-xl bg-white p-3 ring-1 ring-navy",
-                              c.priority === "urgent" && "ring-navy",
+                              "rounded-xl bg-white p-3 ring-1 ring-sky-200",
+                              c.priority === "urgent" && "ring-sky-200",
                               j.status === "review" && "ring-2 ring-sun-400",
                             )}
                           >
@@ -81,7 +81,7 @@ export default function QueuePage() {
                                 📅 {fmtDate(j.slot.date, lang)} · {j.slot.time}
                               </p>
                             )}
-                            {j.reference && <p className="mt-1.5 font-mono text-[10px] text-emerald-700">{j.reference}</p>}
+                            {j.reference && <p className="mt-1.5 font-mono text-[10px] text-ink-900">{j.reference}</p>}
                             <div className="mt-2.5 flex items-center justify-between">
                               <StatusBadge status={j.status} />
                               <span className="text-[10px] text-ink-400">{ago(j.updatedAt, now, lang)}</span>
